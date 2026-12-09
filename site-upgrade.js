@@ -56,6 +56,11 @@ function addNavigation(){
    note.querySelectorAll('[data-related]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.related,b.dataset.related==='evidence'?'manualGuide':undefined);}));
    const local=$('loc_'+a.id);try{local.value=localStorage.getItem('eor-location-'+a.id)||'';}catch(e){}
    local.addEventListener('input',()=>{try{localStorage.setItem('eor-location-'+a.id,local.value);}catch(e){}});
+   const ownSource=make('label','source-application','My explanation and application of this reference (write in my own words)<textarea id="src_'+a.id+'" rows="3" placeholder="What does this page explain? Which specific Case D calculation or assumption uses it?"></textarea>');
+   note.append(ownSource);
+   const ownText=ownSource.querySelector('textarea');try{ownText.value=localStorage.getItem('eor-source-'+a.id)||'';}catch(e){}
+   ownText.addEventListener('input',()=>{try{localStorage.setItem('eor-source-'+a.id,ownText.value);}catch(e){}});
+
  });
 }
 function addManualGuide(){
@@ -76,6 +81,25 @@ function addManualGuide(){
  evidence.append(finish);
  const downloadBtn=$('downloadNotes');downloadBtn.addEventListener('click',()=>{ /* Main app produces its own record. The added link/page fields remain stored in this browser. */ });
 }
+function installLearningExport(){
+ const button=$('downloadNotes');if(!button)return;
+ const fresh=button.cloneNode(true);fresh.textContent='Download complete learning record (TXT)';button.replaceWith(fresh);
+ fresh.addEventListener('click',()=>{
+  let txt='PNGE5212 EOR CASE D — STUDENT LEARNING RECORD\nComplete this with YOUR actual work; do not claim unperformed steps.\n\n';
+  txt+='ASSIGNED CASE: D (ID ending 3)\n';
+  txt+='\nINITIAL PREDICTIONS AND LEARNING\n';
+  NOTE_IDS.forEach(id=>{const el=$(id);txt+='\n'+id.toUpperCase()+'\n'+(el?.value?.trim()||'[STUDENT MUST COMPLETE]')+'\n';});
+  txt+='\nTHREE SCIENTIFIC LINKS & EVIDENCE\n'+($('linksEvidence')?.value?.trim()||'[STUDENT MUST COMPLETE]')+'\n';
+  txt+='\nFOUR COURSE REFERENCES & OWN EXPLANATIONS\n';
+  Object.entries(TOPICS).forEach(([id,t],j)=>{txt+='\n'+(j+1)+'. '+t.label+'\nSource: '+t.source+'\nApplication: '+($('src_'+id)?.value?.trim()||'[STUDENT MUST COMPLETE IN OWN WORDS]')+'\nManual PDF location: '+($('loc_'+id)?.value?.trim()||'[STUDENT TO ENTER]')+'\n';});
+  txt+='\nSIX INDEPENDENT MANUAL COMPARISONS (tool values are reference only)\n';
+  COMPARISONS.forEach(([label,fun,unit],i)=>{const own=manualCache[i]??'';const loc=document.querySelector('[data-manual-page="'+i+'"]')?.value||'';const diff=own!==''?fmt(fun()-Number(own),8):'[TO BE COMPLETED]';txt+=(i+1)+'. '+label+'\nTool: '+fmt(fun(),8)+' '+unit+'\nManual: '+(own||'[STUDENT TO COMPLETE]')+' '+unit+'\nTool minus manual: '+diff+'\nHandwritten location: '+(loc||'[STUDENT TO ENTER]')+'\n';});
+  txt+='\nFOUR TOOL CHECKS: reference pressure, Ev=1, doubled viscosity, invalid k=0 and Ev>1\n';
+  const checks=$('checks');txt+=checks&&checks.textContent.includes('matched expectations')?checks.textContent.slice(0,1700):'[Run checks and record the observed/expected outcomes; independently review their meaning.]';
+  txt+='\n\nASSISTANCE RECORD\nState the coding assistance you used and exactly what you independently calculated, tested, and checked.\n';
+  download('Case_D_Complete_Learning_Record.txt',txt);
+ });
+}
 function updateMap(){
  const o=$('mapQuick');if(!o)return;
  try{const r=compute(readInputs());const first=r.trials[0]??r.extra;
@@ -93,7 +117,7 @@ function reorder(){
  document.querySelectorAll('a[href^="resources/"]').forEach(a=>{if(a.getAttribute('href').toLowerCase().endsWith('.csv'))return;const file=a.getAttribute('href').replace('resources/','').split('#')[0];const slug=file.toLowerCase().replace(/\.pdf$/,'').replace(/[^a-z0-9]+/g,'-');a.href='references.html#'+slug;a.removeAttribute('download');});
 }
 function setup(){
- try{addNavigation();addCharts();addManualGuide();reorder();backMap();showTab('concepts');updateMap();
+ try{addNavigation();addCharts();addManualGuide();installLearningExport();reorder();backMap();showTab('concepts');updateMap();
    document.querySelectorAll('#screen input').forEach(x=>x.addEventListener('input',updateMap));
    $('reset')?.addEventListener('click',updateMap);
    $('useBest')?.addEventListener('click',updateMap);
