@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case D PNGE5212 enhanced oil recovery: simple oil inventory, injectant viscosity, mobility and segment pressure screening calculator.">
+  <title>EOR Project | Case D Calculator</title>
+  <style>
+:root{--ink:#192b40;--blue:#215e96;--navy:#153954;--muted:#587086;--line:#dae3ed;--paper:#f6f9fc;--light:#eaf3fa;--teal:#13766f;--orange:#dc8b30;--bad:#af3847;--good:#16754e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.55}.shell{max-width:1100px;margin:0 auto;padding:0 24px}.header{background:linear-gradient(112deg,#133d62,#246d96);color:white;padding:30px 0 36px}.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.course{font-size:12px;letter-spacing:.4px;font-weight:700;opacity:.95}.case-label{background:#ffffff22;padding:5px 11px;border-radius:40px;font-size:12px;font-weight:750}.header h1{font-size:clamp(29px,4.5vw,43px);margin:13px 0 5px;letter-spacing:-1.15px}.header p{max-width:790px;margin:0;color:#e3eff7}.tabs{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;box-shadow:0 2px 8px #1c4d7410}.tabrow{display:flex;gap:2px;overflow-x:auto;padding-top:9px;padding-bottom:0}.tab{padding:11px 17px;border:0;border-bottom:3px solid transparent;background:transparent;color:#4d667d;white-space:nowrap;font-weight:750;cursor:pointer;font-size:14px}.tab:hover{background:#f0f6fb;color:var(--blue)}.tab.active{border-color:var(--blue);color:var(--blue)}main{padding-top:22px!important;padding-bottom:48px!important}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:25px 28px;box-shadow:0 8px 30px #2847650a}.panel[hidden]{display:none}.section-title{display:flex;justify-content:space-between;align-items:start;gap:15px;margin-bottom:19px}.section-title h2{font-size:24px;letter-spacing:-.5px;margin:0}.section-title p{margin:3px 0;color:var(--muted)}h3{font-size:17px;letter-spacing:-.2px;margin:24px 0 9px}p{margin:8px 0 12px}.input-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.input-grid label,.learning-grid label{font-weight:680;font-size:13px;color:#29455b;display:flex;flex-direction:column;gap:5px}.input-grid label span{font-weight:450;color:#6e8397}.input-grid input,textarea{width:100%;padding:10px 12px;border:1px solid #bfd1df;border-radius:8px;background:#fff;font:inherit;color:var(--ink);outline:none}.input-grid input:focus,textarea:focus{border-color:#2777b5;box-shadow:0 0 0 3px #2474bb20}.fixed{background:#f1f6fb;border-radius:8px;padding:10px 12px;margin:17px 0 18px;color:#536a7d;font-size:12px}button{font-family:inherit}button:not(.tab):not(.topic):not(.textbtn):not(.linkbtn){background:var(--blue);color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:730;font-size:13px}button.softbtn{background:#ecf3f9!important;color:#235e8d!important}button:hover{filter:brightness(.96)}button:focus-visible,a:focus-visible{outline:3px solid #79a6d9;outline-offset:2px}.error-banner{background:#fff1f2;border:1px solid #f0abb6;color:#9d2e3d;padding:13px 18px;border-radius:9px;margin-bottom:14px;font-weight:750}.outputs{display:block}.outputs.hidden{display:none}.status{padding:12px 14px;background:#e8f6ef;border:1px solid #bde5ce;color:#146740;border-radius:8px;font-weight:700;margin-bottom:16px}.status.fail{background:#fff0ee;border-color:#f0c7be;color:#a84338}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#f4f8fc;border-radius:10px;border:1px solid #e0eaf2;padding:14px 16px}.stat .stat-label{font-size:12px;color:#60758a;display:block;font-weight:650}.stat strong{display:block;font-size:24px;color:#164869;line-height:1.28;margin:5px 0}.stat small{font-size:11px;color:#748799}.stat-grid.three{grid-template-columns:repeat(3,1fr);margin-top:13px}.recommend{border:1px solid #b8d9e1;background:linear-gradient(120deg,#f1fafa,#f7fbfd);border-radius:10px;margin:16px 0 25px;padding:17px 18px;display:flex;gap:15px;align-items:center;justify-content:space-between}.eyebrow{font-size:10px;font-weight:800;letter-spacing:1px;color:#388a84}.large{font-weight:790;color:#173f62;font-size:23px}.muted{font-size:13px;color:#60788b}.chart-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.chart-card{border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}.chart-card h3{margin:0;font-size:16px}.hint{font-size:12px;color:#647a8e}.chart{width:100%;overflow:hidden}.chart svg{display:block;width:100%;height:auto}.linkbtn,.textbtn{color:var(--blue);font-weight:700;cursor:pointer;background:transparent;border:none;padding:5px 0;text-align:left}.linkbtn{text-decoration:underline;text-underline-offset:3px;font-size:12px}.textbtn{font-size:inherit;text-decoration:underline}.split{display:grid;grid-template-columns:1.05fr .95fr;gap:20px}.split>div{min-width:0}.table-scroll{width:100%;overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:9px 11px;text-align:left;vertical-align:middle;border-bottom:1px solid #e1e9f1}th{font-weight:750;background:#edf3f8;color:#31516c}tr.ok td{background:#f0faf4}tr.warn td{background:#fff7f5}.pill{font-size:11px;border-radius:5px;padding:3px 7px;font-weight:760;display:inline-block;color:#136846;background:#e0f3e8;white-space:nowrap}.pill.no{background:#fae6e5;color:#9c4642}.explain{background:#f8fbfd;padding:15px;border-radius:9px;align-self:start;margin-top:23px}.explain h3{margin-top:0}.formula{font:17px Cambria,'Times New Roman',serif;background:#f2f6fa;border-left:3px solid #72a9c5;padding:10px 13px;overflow-x:auto;margin:9px 0;line-height:1.5}.aside{color:#234e6e;font-size:13px;font-weight:660}.topic-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0 24px}.topic{border:1px solid #d6e4ee;background:#f8fbff;border-radius:10px;padding:14px;text-align:left;cursor:pointer;min-height:124px}.topic:hover{background:#eef7fd}.topic span{display:inline-block;color:#3382b3;font-size:11px;font-weight:800}.topic b{display:block;color:#244b6d;margin:4px 0;font-size:14px}.topic small{font-size:11px;line-height:1.3;display:block;color:#64788a}.connections{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.connections>div{padding:15px;border:1px solid #dce7ef;border-radius:9px}.connections b{font-size:13px}.connections p{font-size:12px}.connections small{display:block;color:#62788a;margin-top:4px}.concept{border-top:1px solid var(--line);margin-top:27px;padding-top:4px;scroll-margin-top:85px}.concept h3{color:#214e74}.value-line{display:flex;flex-wrap:wrap;gap:12px;margin:13px 0}.value-line span{padding:10px 12px;border-radius:7px;background:#f2f7fa;font-size:13px}.reference{font-size:12px;color:#698094}.reference a,a{color:var(--blue)}.callout{border-left:3px solid #e0ac61;background:#fff8eb;padding:10px 12px;border-radius:4px;font-size:13px}.simpletable th{background:#f6f9fc;width:27%}.simpletable td{width:23%}.study-card{padding:16px 18px;border:1px solid var(--line);border-radius:10px;margin:19px 0;background:#fdfefe}.study-card h3{margin:0 0 7px}.own-grid{margin:14px 0;gap:12px}.checkbox{background:#f6f9fc;border:1px solid var(--line);padding:12px;border-radius:9px}.checkpass{color:#0b7850;font-weight:750}.checkfail{color:#ad3b4a;font-weight:750}.learning-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.learning-grid label:last-child{grid-column:1/-1}.learning-grid textarea{min-height:100px;font-size:13px;font-weight:400;resize:vertical}.table-scroll input[type=number]{padding:7px;width:125px;max-width:100%;border:1px solid #bed3df;border-radius:6px;font-size:13px}.button-row{display:flex;flex-wrap:wrap;gap:9px;margin:15px 0}.claims,.references{padding-left:22px}.claims li,.references li{margin:9px 0}.resource-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.resource-grid a{padding:12px 14px;background:#f0f6fb;border-radius:7px;text-decoration:none;font-weight:650;font-size:13px}footer{border-top:1px solid var(--line);color:#60778a;background:#fff;padding:17px 0;font-size:12px}footer .shell{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}section[hidden]{display:none}@media(max-width:850px){.shell{padding:0 15px}.input-grid{grid-template-columns:repeat(2,1fr)}.topic-grid{grid-template-columns:repeat(2,1fr)}.connections{grid-template-columns:1fr}.split{grid-template-columns:1fr}.explain{margin-top:0}.panel{padding:19px}.chart-grid{grid-template-columns:1fr}}@media(max-width:560px){.input-grid,.learning-grid,.resource-grid,.stat-grid,.stat-grid.three{grid-template-columns:1fr 1fr}.learn-grid{grid-template-columns:1fr}.section-title{flex-direction:column}.recommend{align-items:start;flex-direction:column}.stat strong{font-size:21px}.topic-grid{grid-template-columns:1fr 1fr}.tab{padding:11px 12px;font-size:12px}.input-grid label{font-size:12px}.learning-grid{grid-template-columns:1fr}.learning-grid label:last-child{grid-column:auto}.panel{padding:16px}.simpletable th,.simpletable td{width:auto}}@media print{.tabs,.button-row,.chart-card button,.section-title>button,.topic,.resource-grid{display:none!important}body{background:white;font-size:12px}.panel{box-shadow:none;border:0;padding:8px}.panel[hidden]{display:block}.stat-grid{grid-template-columns:repeat(4,1fr)}.chart-grid{grid-template-columns:1fr 1fr}.concept{break-inside:avoid}.input-grid input{border:0}.learning-grid textarea{min-height:40px}}
+
+</style>
+  <script>
+/* PNGE5212 Case D | editable computation engine and UI. No external libraries. */
+'use strict';
+const BASE = Object.freeze({muo:13,k:110,q:100,mu:6,ev:0.62,fs:1});
+const FIXED = Object.freeze({PV:100000,Soi:0.70,Sor:0.25,Bo:1.20,krwBehind:0.30,kroAhead:0.80,krwLocal:0.10,kroLocal:0.30,dpRef:0.50,muRef:1,kRef:100,qRef:100,dpLimit:4});
+const TRIALS=[1,2,4,6,8,10];
+const $=id=>document.getElementById(id);
+const fmt=(v,d=3)=>Number.isFinite(v)?new Intl.NumberFormat('en-US',{maximumFractionDigits:d,minimumFractionDigits:0}).format(Math.abs(v)<1e-9?0:v):'—';
+const nearly=(a,b,tol=1e-9)=>Math.abs(a-b)<=tol*Math.max(1,Math.abs(a),Math.abs(b));
+function compute(i){
+  for(const name of ['muo','k','q','mu','fs'])if(!Number.isFinite(i[name])||i[name]<=0)throw Error(`${name} must be a positive number.`);
+  if(!Number.isFinite(i.ev)||i.ev<0||i.ev>1)throw Error('Ev must be between 0 and 1.');
+  const f=FIXED;
+  const muMin=(f.krwBehind/f.kroAhead)*i.muo;
+  const pressure=x=>f.dpRef*(x/f.muRef)*(f.kRef/i.k)*(i.q/f.qRef);
+  const mobility=x=>muMin/x;
+  const localFraction=x=>(f.krwLocal/x)/((f.krwLocal/x)+(f.kroLocal/i.muo));
+  const muMax=(f.dpLimit/f.dpRef)*f.muRef*(i.k/f.kRef)*(f.qRef/i.q);
+  const interval=muMin<=muMax+1e-10;
+  const trials=TRIALS.filter(x=>mobility(x)<=1+1e-10&&pressure(x)<=f.dpLimit+1e-10);
+  const extra=interval&&!trials.length?(muMin+muMax)/2:null;
+  const recommended=trials.length?trials[0]:extra;
+  const produced=f.PV*i.ev*(f.Soi-f.Sor),residual=f.PV*i.ev*f.Sor,bypassed=f.PV*(1-i.ev)*f.Soi;
+  const initial=f.PV*f.Soi;
+  const qmax=f.qRef*(f.dpLimit/f.dpRef)*(f.muRef/muMin)*(i.k/f.kRef);
+  return {i,muMin,muMax,interval,trials,extra,recommended,pressure,mobility,localFraction,
+    m:mobility(i.mu),dp:pressure(i.mu),fw:localFraction(i.mu),fwWater:localFraction(1),margin:f.dpLimit-pressure(i.mu),
+    selectedOK:mobility(i.mu)<=1+1e-10&&pressure(i.mu)<=f.dpLimit+1e-10,
+    initial,produced,residual,bypassed,stock:produced/f.Bo,ed:(f.Soi-f.Sor)/f.Soi,recovery:produced/initial,
+    closure:initial-produced-residual-bypassed,qmax,capRatio:i.fs};
+}
+function readInputs(){let out={};for(const n of ['muo','k','q','mu','ev','fs']){let text=$(n).value.trim();out[n]=text===''?NaN:Number(text);}return out;}
+function setInputs(values){for(const k of Object.keys(BASE))$(k).value=values[k];render();}
+function showTab(name,anchor){document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==name);document.querySelectorAll('.tab').forEach(b=>{let is=b.dataset.tab===name;b.classList.toggle('active',is);if(is)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  if(anchor){requestAnimationFrame(()=>$ (anchor)?.scrollIntoView({behavior:'smooth',block:'start'}));}
+  else window.scrollTo({top:0,behavior:'smooth'});
+}
+function simpleSvg(r,kind){
+  const isM=kind==='m';const f=r.i;const xmax=Math.max(11, r.muMax*1.18,r.muMin*1.30,f.mu*1.28,10.5);
+  const xmin=.5;const W=570,H=322,L=59,R=18,T=18,B=52;
+  const val=x=>isM?r.mobility(x):r.pressure(x),limit=isM?1:4;
+  const ymax=Math.max(isM?6.4:5.2,val(xmin)*1.1,val(f.mu)*1.2,limit*1.25);
+  const xp=x=>L+(x-xmin)/(xmax-xmin)*(W-L-R),yp=y=>H-B-y/ymax*(H-T-B);
+  let body=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isM?'Mobility ratio':'Pressure drop'} plotted against injectant viscosity">`;
+  if(r.interval){let aa=Math.min(xmax,Math.max(xmin,r.muMin)),bb=Math.min(xmax,Math.max(xmin,r.muMax));if(bb>=aa)body+=`<rect x="${xp(aa)}" y="${T}" width="${xp(bb)-xp(aa)}" height="${H-T-B}" fill="#e5f4ed" />`;}
+  for(let n=0;n<=4;n++){let y=ymax*n/4;body+=`<line x1="${L}" y1="${yp(y)}" x2="${W-R}" y2="${yp(y)}" stroke="#e1e9f0"/><text x="${L-7}" y="${yp(y)+5}" font-size="12" text-anchor="end" fill="#647a90">${fmt(y,1)}</text>`;}
+  for(let n=0;n<=5;n++){let x=xmin+(xmax-xmin)*n/5;body+=`<text x="${xp(x)}" y="${H-B+22}" font-size="12" text-anchor="middle" fill="#647a90">${fmt(x,1)}</text>`;}
+  body+=`<line x1="${L}" y1="${H-B}" x2="${W-R}" y2="${H-B}" stroke="#9db1c3"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H-B}" stroke="#9db1c3"/>`;
+  body+=`<line x1="${L}" y1="${yp(limit)}" x2="${W-R}" y2="${yp(limit)}" stroke="#b65360" stroke-width="2" stroke-dasharray="6 5"/><text x="${W-R-5}" y="${yp(limit)-7}" text-anchor="end" font-size="13" fill="#ac4451">${isM?'M = 1':'Δp = 4 MPa'}</text>`;
+  let points=[];for(let j=0;j<=160;j++){let x=xmin+(xmax-xmin)*j/160;points.push(`${xp(x).toFixed(2)},${yp(val(x)).toFixed(2)}`);}
+  body+=`<polyline points="${points.join(' ')}" stroke="${isM?'#166f76':'#266aa2'}" fill="none" stroke-width="3" stroke-linejoin="round"/>`;
+  TRIALS.forEach(x=>body+=`<circle cx="${xp(x)}" cy="${yp(val(x))}" r="3.5" fill="#2c788a"/>`);
+  body+=`<line x1="${xp(f.mu)}" y1="${T}" x2="${xp(f.mu)}" y2="${H-B}" stroke="#e3a04e" stroke-dasharray="4 5"/>`;
+  body+=`<circle cx="${xp(f.mu)}" cy="${yp(val(f.mu))}" r="6.5" fill="#db8b36" stroke="white" stroke-width="2"/>`;
+  const side=xp(f.mu)>(W*0.76)?-1:1;
+  body+=`<text x="${xp(f.mu)+(side*11)}" y="${Math.max(T+16,yp(val(f.mu))-11)}" text-anchor="${side===1?'start':'end'}" font-size="12" fill="#ad651c">Selected: ${fmt(f.mu,2)} cP</text>`;
+  body+=`<text x="${W/2}" y="${H-7}" text-anchor="middle" font-size="14" fill="#304d67">Injectant viscosity μinj (cP)</text>`;
+  body+=`<text transform="translate(18 ${H/2-9}) rotate(-90)" text-anchor="middle" font-size="13" fill="#304d67">${isM?'Endpoint M (dimensionless)':'Pressure drop Δp (MPa)'}</text></svg>`;
+  return body;
+}
+function clearLive(){for(const x of ['outMu','outM','outDp','outMargin','outWindow','outChoices','localFw','outProd','outResidual','outBypass','outInitial','outStock','outEd','outRecovery','outEv','outClosure','conceptM','conceptFwWater','conceptFw','conceptMin','conceptMax','conceptQmax','conceptCapillary'])if($(x))$(x).textContent='—';$('trialRows').innerHTML='';$('chartM').innerHTML='';$('chartP').innerHTML='';}
+let current=null;
+function render(){try{
+ const r=compute(readInputs());current=r;$('validation').hidden=true;$('outputs').classList.remove('hidden');
+ $('status').className='status'+(r.selectedOK?'':' fail');
+ $('status').textContent=r.selectedOK?'Selected viscosity meets both constraints.':'Selected viscosity fails at least one constraint. Try the recommended value or change q/k.';
+ const text={outMu:fmt(r.i.mu,3),outM:fmt(r.m,5),outDp:fmt(r.dp,4),outMargin:fmt(r.margin,4),outProd:fmt(r.produced,0),outResidual:fmt(r.residual,0),outBypass:fmt(r.bypassed,0),outInitial:fmt(r.initial,0)+' reservoir m³',outStock:fmt(r.stock,1),outEd:fmt(r.ed*100,2)+'%',outRecovery:fmt(r.recovery*100,2)+'%',outEv:fmt(r.i.ev*100,2)+'%',outClosure:fmt(r.closure,6)+' reservoir m³',conceptM:fmt(r.m,5),conceptFwWater:fmt(r.fwWater,5),conceptFw:fmt(r.fw,5),conceptMin:fmt(r.muMin,4)+' cP',conceptMax:fmt(r.muMax,4)+' cP',conceptQmax:fmt(r.qmax,3)+' m³/day'};
+ Object.entries(text).forEach(([id,t])=>$(id).textContent=t);
+ $('outWindow').textContent=r.interval?`${fmt(r.muMin,4)} to ${fmt(r.muMax,4)} cP`:'No continuous feasible viscosity at these inputs';
+ $('outChoices').textContent=r.interval?(r.trials.length?`Feasible listed options: ${r.trials.join(', ')} cP. Lowest: ${fmt(r.recommended,3)} cP.`:`No tested value fits; an additional continuous example is ${fmt(r.extra,4)} cP.`):`μinj must be at least ${fmt(r.muMin,4)} cP for mobility, but at most ${fmt(r.muMax,4)} cP for pressure. Reduce rate or change k.`;
+ $('useBest').disabled=r.recommended===null;$('useBest').textContent=r.recommended===null?'No recommendation at current rate':`Set μinj = ${fmt(r.recommended,3)} cP`;
+ $('localFw').textContent=`At Sw = 0.50, local fw = ${fmt(r.fw,5)} with the selected injectant; water baseline fw = ${fmt(r.fwWater,5)}.`;
+ $('trialRows').innerHTML=TRIALS.map(x=>{let good=r.mobility(x)<=1+1e-10&&r.pressure(x)<=4+1e-10;return `<tr class="${good?'ok':'warn'}"><td>${x}</td><td>${fmt(r.mobility(x),4)}</td><td>${fmt(r.pressure(x),4)}</td><td><span class="pill ${good?'':'no'}">${good?'Yes':'No'}</span></td></tr>`}).join('');
+ $('chartM').innerHTML=simpleSvg(r,'m');$('chartP').innerHTML=simpleSvg(r,'p');
+ $('conceptCapillary').textContent=`Current fσ = ${fmt(r.i.fs,4)}. The new/initial capillary-pressure ratio is ${fmt(r.capRatio,4)} (${fmt(r.capRatio*100,2)}% of the initial scale). No Sor or recovery change is calculated.`;
+ }catch(e){current=null;$('validation').hidden=false;$('validation').textContent=`Invalid engineering input: ${e.message} Results are hidden until corrected.`;$('outputs').classList.add('hidden');clearLive();}
+}
+function scenario(name){let i={...BASE};if(name==='oil')i.muo*=1.5;else if(name==='lowk')i.k*=.5;else if(name==='ift')i.fs=.1;else if(name==='own')i=ownInputs();
+ let base=compute({...i,mu:1});let best=base.recommended!==null?base.recommended:base.muMin;
+ return compute({...i,mu:best});
+}
+function ownInputs(){const muo=+$('ownMuo').value,k=+$('ownK').value,q=+$('ownQ').value;return{...BASE,muo,k,q};}
+function renderStudies(){const studies=[['baseline','Baseline'],['oil','Oil μo +50%'],['lowk','Permeability −50%'],['ift','IFT multiplier 0.10']];
+ $('studyRows').innerHTML=studies.map(([key,label])=>{let r=scenario(key);return `<tr><td><b>${label}</b></td><td>${fmt(r.i.muo,2)} cP / ${fmt(r.i.k,2)} mD / ${fmt(r.i.q,2)} m³/day</td><td>${r.interval?fmt(r.muMin,3)+'–'+fmt(r.muMax,3):'NONE ('+fmt(r.muMin,3)+' > '+fmt(r.muMax,3)+')'}</td><td>${r.trials.length?fmt(r.trials[0],3):r.extra!==null?'Extra '+fmt(r.extra,3):'None'}</td><td>${fmt(r.m,4)} / ${fmt(r.dp,4)} MPa</td><td><button class="textbtn" type="button" data-study="${key}">Apply</button></td></tr>`}).join('');
+ let low=scenario('lowk');$('lowKExplanation').textContent=`With k = ${fmt(low.i.k,2)} mD and q = 100 m³/day, mobility needs μinj ≥ ${fmt(low.muMin,4)} cP, but pressure permits μinj ≤ ${fmt(low.muMax,4)} cP. These do not overlap. The largest feasible continuous rate is ${fmt(low.qmax,4)} reservoir m³/day.`;
+ let atLimit=compute({...BASE,k:BASE.k/2,q:low.qmax,mu:low.muMin});$('lowKVerification').textContent=`At qmax = ${fmt(low.qmax,4)} m³/day and μinj = ${fmt(low.muMin,4)} cP: M = ${fmt(atLimit.m,4)}, Δp = ${fmt(atLimit.dp,4)} MPa, pressure margin = ${fmt(atLimit.margin,5)} MPa (zero at equality).`;
+ document.querySelectorAll('[data-study]').forEach(b=>b.addEventListener('click',()=>{setInputs(scenario(b.dataset.study).i);showTab('screen');}));
+}
+function previewOwn(){try{let raw=ownInputs();if(nearly(raw.muo,BASE.muo)&&nearly(raw.k,BASE.k)&&nearly(raw.q,BASE.q))throw Error('Please change at least one value from Case D baseline.');const r=scenario('own');$('ownResults').textContent=`Own scenario: μo=${fmt(r.i.muo,3)} cP; k=${fmt(r.i.k,3)} mD; q=${fmt(r.i.q,3)} m³/day. Allowed viscosity ${r.interval?`[${fmt(r.muMin,4)}, ${fmt(r.muMax,4)}] cP`:'interval EMPTY'}. ${r.trials.length?'Lowest feasible listed viscosity '+r.trials[0]+' cP.':r.extra!==null?'No listed option; test additional '+fmt(r.extra,4)+' cP.':'No feasible viscosity at this rate.'} At example μinj=${fmt(r.i.mu,4)} cP: M=${fmt(r.m,4)}, Δp=${fmt(r.dp,4)} MPa. Independently calculate two outputs in your worksheet.`;return r;}
+ catch(e){$('ownResults').textContent='Cannot calculate: '+e.message;return null;}}
+function exportCSV(name,rows){const s=rows.map(row=>row.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n')+'\n';download(name,s,'text/csv;charset=utf-8;');}
+function download(name,text,mime='text/plain;charset=utf-8'){let blob=new Blob([text],{type:mime}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
+function exportGraph(id,name){let el=$(id).querySelector('svg');if(!el){alert('Correct invalid input first.');return;}download(name,el.outerHTML,'image/svg+xml');}
+function exportStudies(){let header=['Study','Oil viscosity cP','k mD','Injection rate reservoir m3/day','Ev','IFT multiplier','Selected viscosity cP','Mu lower cP','Mu upper cP','Continuous feasible','Feasible listed viscosities','Extra proposed cP','Endpoint M','Local fw','Pressure MPa','Pressure margin MPa','qmax reservoir m3/day','Produced oil reservoir m3','Capillary Pc ratio'];let rows=[header];for(let [code,title]of [['baseline','Baseline'],['oil','Oil viscosity +50%'],['lowk','Permeability -50%'],['ift','IFT multiplier 0.10']]){let r=scenario(code);rows.push([title,r.i.muo,r.i.k,r.i.q,r.i.ev,r.i.fs,r.i.mu,r.muMin,r.muMax,r.interval,r.trials.join(' / '),r.extra??'',r.m,r.fw,r.dp,r.margin,r.qmax,r.produced,r.capRatio]);}let own=previewOwn();if(own)rows.push(['Own (student must document prediction and hand checks)',own.i.muo,own.i.k,own.i.q,own.i.ev,own.i.fs,own.i.mu,own.muMin,own.muMax,own.interval,own.trials.join(' / '),own.extra??'',own.m,own.fw,own.dp,own.margin,own.qmax,own.produced,own.capRatio]);exportCSV('Case_D_EOR_Scenarios.csv',rows);}
+const COMPARISONS=[['Produced oil',()=>scenario('baseline').produced,'reservoir m³'],['Baseline M for water (1 cP)',()=>scenario('baseline').mobility(1),'dimensionless'],['Selected Δp at 6 cP',()=>scenario('baseline').dp,'MPa'],['Selected local fw at 6 cP',()=>scenario('baseline').fw,'dimensionless'],['Half-k continuous qmax',()=>scenario('lowk').qmax,'reservoir m³/day'],['Capillary-pressure ratio, fσ = 0.10',()=>scenario('ift').capRatio,'dimensionless']];
+let manualCache={};
+function drawManualRows(){const rows=COMPARISONS.map(([label,fun,unit],i)=>{let value=manualCache[i]??'';let num=Number(value),difference=value!==''&&Number.isFinite(num)?fmt(fun()-num,6):'—';return `<tr><td>${label}</td><td><b>${fmt(fun(),6)}</b> ${unit}</td><td><input type="number" step="any" data-manual="${i}" value="${value}" aria-label="Your manual value for ${label}"></td><td id="diff${i}">${difference}</td></tr>`});$('manualRows').innerHTML=rows.join('');document.querySelectorAll('[data-manual]').forEach(el=>el.addEventListener('input',()=>{manualCache[el.dataset.manual]=el.value;$('diff'+el.dataset.manual).textContent=el.value===''?'—':fmt(COMPARISONS[+el.dataset.manual][1]()-Number(el.value),6);}));}
+function runChecks(){const rows=[];const add=(test,expected,observed,ok,unit='')=>rows.push({test,expected,observed,ok,unit});let base=compute(BASE);
+ add('Reference segment pressure at 1 cP, k=100, q=100',0.5,compute({...BASE,mu:1,k:100,q:100}).dp,nearly(.5,compute({...BASE,mu:1,k:100,q:100}).dp),'MPa');
+ let full=compute({...BASE,ev:1});add('Full contact Ev=1: bypassed oil',0,full.bypassed,nearly(0,full.bypassed),'reservoir m³');add('Full contact Ev=1: residual oil',25000,full.residual,nearly(25000,full.residual),'reservoir m³');add('Full contact Ev=1: oil balance closure',0,full.closure,nearly(0,full.closure),'reservoir m³');
+ let v2=compute({...BASE,mu:2}),v4=compute({...BASE,mu:4});add('Double μinj: new/old M',0.5,v4.m/v2.m,nearly(.5,v4.m/v2.m));add('Double μinj: new/old Δp',2,v4.dp/v2.dp,nearly(2,v4.dp/v2.dp));
+ for(let [name,data]of [['k = 0 is rejected',{...BASE,k:0}],['Ev = 1.2 is rejected',{...BASE,ev:1.2}]]){let rejected=false;try{compute(data)}catch(e){rejected=true}add(name,'Rejected',rejected?'Rejected':'Accepted',rejected);}
+ let pass=rows.every(x=>x.ok);$('checks').innerHTML=`<div class="${pass?'checkpass':'checkfail'}">${pass?'ALL CHECKS PASSED':'A CHECK FAILED'} — ${rows.filter(x=>x.ok).length}/${rows.length} test observations matched expectations.</div><div class="table-scroll"><table><thead><tr><th>Test</th><th>Expected</th><th>Observed</th><th>Result</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x.test}</td><td>${x.expected} ${x.unit}</td><td>${typeof x.observed==='number'?fmt(x.observed,6):x.observed} ${x.unit}</td><td class="${x.ok?'checkpass':'checkfail'}">${x.ok?'PASS':'FAIL'}</td></tr>`).join('')}</tbody></table></div>`;
+ return rows;
+}
+const NOTE_IDS=['predictions','reflection1','ownEvidence','reflection2','claimsEvidence','implementationEvidence','summaryEvidence'];
+const STORE='PNGE5212_Case_D_Simple_Website_learning_v1';
+function saveNotes(){const note={manual:manualCache,texts:{}};NOTE_IDS.forEach(id=>note.texts[id]=$(id).value);try{localStorage.setItem(STORE,JSON.stringify(note));alert('Saved locally in this browser. Please also download your record.');}catch(e){alert('Local storage unavailable; download your record instead.');}}
+function loadNotes(){try{let n=JSON.parse(localStorage.getItem(STORE)||'null');if(!n)return;manualCache=n.manual||{};NOTE_IDS.forEach(id=>$(id).value=n.texts?.[id]||'');}catch(e){/* optional persistence */}}
+function downloadLearning(){let s='PNGE5212 Case D — Student learning record (your own completed observations)\n'+'Do not claim a check or calculation you have not personally performed.\n\n';NOTE_IDS.forEach(id=>s+=`\n${id.toUpperCase()}\n${$(id).value||'[TO BE COMPLETED BY STUDENT]'}\n`);s+='\nSIX MANUAL COMPARISONS (Case D baseline)\n';COMPARISONS.forEach(([label,fun,unit],i)=>{let own=manualCache[i]??'';s+=`${label}: tool ${fmt(fun(),7)} ${unit}; manual ${own||'[NOT COMPLETED]'}; difference ${own!==''?fmt(fun()-Number(own),7):'—'}\n`;});s+='\nASSISTANCE: ChatGPT can assist with interface/code. Student must state what they individually checked.\n';download('Case_D_Learning_Record.txt',s);}
+function exportSnapshot(){let r=current;if(!r){alert('Correct invalid inputs first.');return;}exportCSV('Case_D_Current_Results.csv',[
+['Parameter','Value','Units'],['Oil viscosity',r.i.muo,'cP'],['Permeability',r.i.k,'mD'],['Injection rate',r.i.q,'reservoir m3/day'],['Selected injectant viscosity',r.i.mu,'cP'],['Ev',r.i.ev,'fraction'],['IFT multiplier',r.i.fs,'fraction'],['Mobility lower viscosity bound',r.muMin,'cP'],['Pressure upper viscosity bound',r.muMax,'cP'],['Feasible continuous interval',r.interval,'boolean'],['M at selected',r.m,'dimensionless'],['fw at selected local state',r.fw,'dimensionless'],['Delta p',r.dp,'MPa'],['Pressure margin',r.margin,'MPa'],['Initial oil',r.initial,'reservoir m3'],['Produced oil',r.produced,'reservoir m3'],['Residual in contacted',r.residual,'reservoir m3'],['Bypassed oil',r.bypassed,'reservoir m3'],['Produced oil stock tank',r.stock,'stock-tank m3'],['ED',r.ed,'fraction'],['E',r.recovery,'fraction'],['Oil balance closure',r.closure,'reservoir m3'],['Capillary pressure ratio',r.capRatio,'dimensionless']]);}
+function wire(){document.querySelectorAll('.tab').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.tab)));
+ document.querySelectorAll('.topic').forEach(x=>x.addEventListener('click',()=>showTab('concepts',x.dataset.anchor)));
+ document.querySelectorAll('[data-anchor]:not(.topic)').forEach(x=>x.addEventListener('click',()=>showTab('concepts',x.dataset.anchor)));
+ document.querySelectorAll('[data-go]').forEach(x=>x.addEventListener('click',()=>showTab(x.dataset.go,x.dataset.anchor)));
+ document.querySelectorAll('#screen input').forEach(x=>x.addEventListener('input',render));
+ $('reset').addEventListener('click',()=>setInputs(BASE));$('useBest').addEventListener('click',()=>{if(current&&current.recommended!==null){$('mu').value=current.recommended;render();}});
+ $('exportM').addEventListener('click',()=>exportGraph('chartM','Case_D_Mobility_Graph.svg'));
+ $('exportP').addEventListener('click',()=>exportGraph('chartP','Case_D_Pressure_Graph.svg'));
+ $('exportStudies').addEventListener('click',exportStudies);
+ $('previewOwn').addEventListener('click',previewOwn);
+ $('applyOwn').addEventListener('click',()=>{let r=previewOwn();if(r){setInputs(r.i);showTab('screen')}});
+ $('runChecks').addEventListener('click',runChecks);
+ $('saveNotes').addEventListener('click',saveNotes);
+ $('downloadNotes').addEventListener('click',downloadLearning);
+ $('downloadSnapshot').addEventListener('click',exportSnapshot);
+ render();renderStudies();loadNotes();drawManualRows();
+}
+document.addEventListener('DOMContentLoaded',wire);
+
+</script>
+</head>
+<body>
+<header class="header">
+ <div class="shell">
+  <div class="topline"><span class="course">PNGE5212 · Secondary &amp; Enhanced Oil Recovery</span><span class="case-label">CASE D · ID digit 3</span></div>
+  <h1>EOR Project Calculator</h1>
+  <p>Where is the remaining oil? Which injection viscosity satisfies <b>M ≤ 1</b> and <b>Δp ≤ 4 MPa</b>? Change the inputs to find out.</p>
+ </div>
+</header>
+<nav class="tabs" aria-label="Main navigation"><div class="shell tabrow">
+ <button class="tab active" data-tab="screen" aria-current="page">1. Viscosity screening</button>
+ <button class="tab" data-tab="concepts">2. Concepts &amp; oil</button>
+ <button class="tab" data-tab="studies">3. What-if studies</button>
+ <button class="tab" data-tab="evidence">4. Checks &amp; help</button>
+ </div></nav>
+<main class="shell">
+ <div id="validation" class="error-banner" role="alert" hidden></div>
+ <section class="panel" id="screen">
+   <div class="section-title"><div><h2>Injection viscosity screening</h2><p>Change any input. All values and both plots update automatically.</p></div><button class="softbtn" id="reset" type="button">Reset to Case D</button></div>
+   <div class="input-grid">
+     <label>Oil viscosity <span>μ<sub>o</sub> (cP)</span><input type="number" id="muo" value="13" step="any"></label>
+     <label>Permeability <span>k (mD)</span><input type="number" id="k" value="110" step="any"></label>
+     <label>Injection rate <span>q (reservoir m³/day)</span><input type="number" id="q" value="100" step="any"></label>
+     <label>Injectant viscosity <span>μ<sub>inj</sub> (cP)</span><input type="number" id="mu" value="6" step="any"></label>
+     <label>Contacted fraction <span>E<sub>v</sub> (0–1)</span><input type="number" id="ev" value="0.62" step="any"></label>
+     <label>IFT multiplier <span>f<sub>σ</sub> (&gt;0)</span><input type="number" id="fs" value="1" step="any"></label>
+   </div>
+   <div class="fixed">Fixed teaching inputs: V<sub>p</sub> = 100,000 reservoir m³ · S<sub>oi</sub> = 0.70 · S<sub>or</sub> = 0.25 · B<sub>o</sub> = 1.20 · k<sub>rw,end</sub> = 0.30 · k<sub>ro,end</sub> = 0.80 · Local k<sub>rw</sub> = 0.10, k<sub>ro</sub> = 0.30 at S<sub>w</sub> = 0.50</div>
+   <div id="outputs" class="outputs">
+     <div id="status" class="status" aria-live="polite"></div>
+     <div class="stat-grid">
+       <div class="stat"><div class="stat-label">Selected injectant</div><strong id="outMu">—</strong><small>cP</small></div>
+       <div class="stat"><div class="stat-label">Endpoint mobility M</div><strong id="outM">—</strong><small>Limit ≤ 1.00</small></div>
+       <div class="stat"><div class="stat-label">Segment Δp</div><strong id="outDp">—</strong><small>MPa · limit 4.00</small></div>
+       <div class="stat"><div class="stat-label">Pressure margin</div><strong id="outMargin">—</strong><small>MPa remaining</small></div>
+     </div>
+     <div class="recommend"><div><span class="eyebrow">CONTINUOUS VISCOSITY WINDOW</span><div id="outWindow" class="large">—</div><div id="outChoices" class="muted"></div></div><button id="useBest" type="button">Use recommended value</button></div>
+     <div class="chart-grid">
+       <div class="chart-card"><h3>Mobility ratio vs. viscosity</h3><p class="hint">Dashed line is M = 1. Orange dot is your selection.</p><div id="chartM" class="chart"></div><button class="linkbtn" id="exportM" type="button">Save graph (SVG)</button></div>
+       <div class="chart-card"><h3>Segment pressure vs. viscosity</h3><p class="hint">Dashed line is the 4 MPa pressure limit.</p><div id="chartP" class="chart"></div><button class="linkbtn" id="exportP" type="button">Save graph (SVG)</button></div>
+     </div>
+     <div class="split">
+       <div><h3>Check all six trial viscosities</h3><div class="table-scroll"><table><thead><tr><th>μ<sub>inj</sub> (cP)</th><th>Endpoint M</th><th>Δp (MPa)</th><th>Both limits?</th></tr></thead><tbody id="trialRows"></tbody></table></div></div>
+       <div class="explain"><h3>Why do the limits oppose each other?</h3>
+         <p>Increasing injected-water viscosity reduces its mobility, which lowers <b>M</b>. But at the same injection rate it increases <b>Δp</b>. The allowed choice must satisfy both.</p>
+         <div class="formula">M = (0.30 / μ<sub>inj</sub>) / (0.80 / μ<sub>o</sub>)</div>
+         <div class="formula">Δp = 0.50 MPa × (μ<sub>inj</sub>/1 cP) × (100 mD/k) × (q/100 m³/day)</div>
+         <p id="localFw" class="aside">Local water fractional flow: —</p>
+         <button class="linkbtn" type="button" data-go="concepts" data-anchor="mobilityConcept">Understand M vs local f<sub>w</sub></button>
+       </div>
+     </div>
+   </div>
+ </section>
+ <section class="panel" id="concepts" hidden>
+   <div class="section-title"><div><h2>Concept map</h2><p>Choose a topic to see its formula, result, and the course page that supports it.</p></div></div>
+   <div class="topic-grid">
+    <button class="topic" data-anchor="oilConcept"><span>01</span><b>Oil inventory &amp; recovery</b><small>Contacted residual vs bypassed oil</small></button>
+    <button class="topic" data-anchor="mobilityConcept"><span>02</span><b>Mobility &amp; fractional flow</b><small>Two end states vs one local state</small></button>
+    <button class="topic" data-anchor="pressureConcept"><span>03</span><b>Injection pressure</b><small>The segment pressure trade-off</small></button>
+    <button class="topic" data-anchor="capillaryConcept"><span>04</span><b>Capillary trapping</b><small>IFT changes a pressure scale</small></button>
+   </div>
+   <h3>Three scientific connections</h3>
+   <div class="connections">
+    <div><b>A · Mobility ↔ pressure</b><p>Higher μ<sub>inj</sub> reduces M but increases Δp at fixed k and q. <button class="textbtn" data-go="screen">Test it →</button><small>Mobility Ratio, PDF pp. 6, 18–19.</small></p></div>
+    <div><b>B · Mobility ↔ bypassed oil</b><p>A favourable M may improve contact with uncontacted oil, but changing viscosity alone does not recalculate E<sub>v</sub> or S<sub>or</sub>. <button class="textbtn" data-anchor="oilConcept">See inventory →</button><small>Macroscopic Displacement, PDF pp. 5–11; Mobility Ratio p. 16.</small></p></div>
+    <div><b>C · Capillary ↔ residual oil</b><p>Lower IFT decreases capillary pressure. This alone cannot quantify a new S<sub>or</sub> or incremental recovery. <button class="textbtn" data-anchor="capillaryConcept">See equation →</button><small>Miscible Displacement, PDF pp. 3–6.</small></p></div>
+   </div>
+   <article class="concept" id="oilConcept"><h3>01 · Oil inventory and recovery</h3>
+    <p>Initial oil is divided into three categories: <b>produced oil</b>, <b>residual oil inside contacted pores</b>, and <b>oil bypassed in uncontacted pores</b>.</p>
+    <div class="formula">Oil produced = V<sub>p</sub> E<sub>v</sub> (S<sub>oi</sub> − S<sub>or</sub>)</div>
+    <div class="formula">Residual in contact = V<sub>p</sub> E<sub>v</sub> S<sub>or</sub> &nbsp;·&nbsp; Bypassed = V<sub>p</sub>(1 − E<sub>v</sub>)S<sub>oi</sub></div>
+    <div class="stat-grid three"><div class="stat"><span class="stat-label">Produced oil (reservoir m³)</span><strong id="outProd">—</strong></div><div class="stat"><span class="stat-label">Residual oil (reservoir m³)</span><strong id="outResidual">—</strong></div><div class="stat"><span class="stat-label">Bypassed oil (reservoir m³)</span><strong id="outBypass">—</strong></div></div>
+    <div class="table-scroll"><table class="simpletable"><tbody><tr><th>Initial oil</th><td id="outInitial">—</td><th>Produced stock-tank m³</th><td id="outStock">—</td></tr><tr><th>Displacement efficiency E<sub>D</sub></th><td id="outEd">—</td><th>Overall recovery E = E<sub>v</sub>E<sub>D</sub></th><td id="outRecovery">—</td></tr><tr><th>Contacted fraction E<sub>v</sub></th><td id="outEv">—</td><th>Oil-balance closure error</th><td id="outClosure">—</td></tr></tbody></table></div>
+    <p class="callout">A change in injected viscosity is <b>not</b> a calculated change in the current oil inventory. Improved future contact is an engineering possibility, not a recovery prediction from these inputs.</p>
+    <p class="reference">Course: <a href="references.html#macroscopic-displacement-efficiency-v5" target="_blank" rel="noopener">Macroscopic Displacement, PDF pp. 5–11</a>. Manual reference: <a href="references.html#case-d-calculation-reference" target="_blank" rel="noopener">Case D calculation guide</a>.</p>
+   </article>
+   <article class="concept" id="mobilityConcept"><h3>02 · Endpoint mobility versus local fractional flow</h3>
+    <p><b>Endpoint M</b> compares injected fluid <em>behind</em> the front with oil <em>ahead</em> of it. They use different saturation states. <b>Local f<sub>w</sub></b> uses water and oil mobilities at the <em>same</em> water saturation S<sub>w</sub> = 0.50.</p>
+    <div class="formula">M = (k<sub>rw,end</sub>/μ<sub>inj</sub>) / (k<sub>ro,end</sub>/μ<sub>o</sub>)</div>
+    <div class="formula">f<sub>w</sub> = (k<sub>rw,*</sub>/μ<sub>inj</sub>) / [(k<sub>rw,*</sub>/μ<sub>inj</sub>) + (k<sub>ro,*</sub>/μ<sub>o</sub>)]</div>
+    <div class="value-line"><span>Selected M <b id="conceptM">—</b></span><span>Local water f<sub>w</sub> at 1 cP <b id="conceptFwWater">—</b></span><span>Local f<sub>w</sub> at selected μ<sub>inj</sub> <b id="conceptFw">—</b></span></div>
+    <p class="reference">Course: <a href="references.html#mobility-ratio-v03" target="_blank" rel="noopener">Mobility Ratio, PDF pp. 6–10</a>; <a href="references.html#displacement-in-linear-systems-v8" target="_blank" rel="noopener">Linear Displacement, PDF p. 16</a>. Assumptions: same local pressure gradient; neglect gravity and capillary gradients for f<sub>w</sub>.</p>
+   </article>
+   <article class="concept" id="pressureConcept"><h3>03 · Pressure and continuous feasible viscosity</h3>
+    <p>This equation models an <b>already aqueous-filled injection segment</b>. It does not calculate full-reservoir, well bottom-hole or fracture pressure.</p>
+    <div class="formula">Δp = Δp<sub>ref</sub> (μ<sub>inj</sub>/μ<sub>ref</sub>) (k<sub>ref</sub>/k) (q/q<sub>ref</sub>)</div>
+    <div class="formula">μ<sub>min</sub> = μ<sub>o</sub> (0.30/0.80) &nbsp;·&nbsp; μ<sub>max</sub> = 8 cP × (k/100 mD) × (100 m³/day / q)</div>
+    <div class="value-line"><span>μ<sub>min</sub>: <b id="conceptMin">—</b></span><span>μ<sub>max</sub>: <b id="conceptMax">—</b></span><span>q<sub>max</sub> at μ<sub>min</sub>: <b id="conceptQmax">—</b></span></div>
+    <p>At q = q<sub>max</sub> and μ<sub>inj</sub> = μ<sub>min</sub>, M = 1 and Δp = 4 MPa: <b>pressure margin is zero</b>.</p>
+    <p class="reference">Course: <a href="references.html#mobility-ratio-v03" target="_blank" rel="noopener">Mobility Ratio, PDF p. 19</a>; <a href="references.html#project-brief" target="_blank" rel="noopener">Project brief, PDF p. 4</a> for calibrated segment scaling.</p>
+   </article>
+   <article class="concept" id="capillaryConcept"><h3>04 · Capillary trapping and IFT</h3>
+    <p>A meniscus in a narrow rock throat can hold oil trapped. At constant throat radius r and contact angle θ, changing interfacial tension changes the capillary pressure scale.</p>
+    <div class="formula">p<sub>c</sub> = 2σ cos θ / r &nbsp; ⇒ &nbsp; p<sub>c,new</sub> / p<sub>c,initial</sub> = f<sub>σ</sub></div>
+    <p id="conceptCapillary">For your current multiplier, the capillary-pressure ratio is —.</p>
+    <p class="callout">A lower capillary barrier may help mobilize oil <b>where contact occurs</b>. This module cannot predict S<sub>or</sub>, E<sub>v</sub> or incremental recovery.</p>
+    <p class="reference">Course: <a href="references.html#miscible-displacement-v4" target="_blank" rel="noopener">Miscible Displacement, PDF pp. 3–6</a>.</p>
+   </article>
+ </section>
+ <section class="panel" id="studies" hidden>
+  <div class="section-title"><div><h2>Required what-if studies</h2><p>Each study restarts from Case D baseline, as the brief requires. Click “Apply” to inspect the plots.</p></div><button id="exportStudies" type="button" class="softbtn">Download scenarios CSV</button></div>
+  <div class="table-scroll"><table><thead><tr><th>Study</th><th>μ<sub>o</sub> / k / q</th><th>Feasible interval (cP)</th><th>Best trial (cP)</th><th>Example M / Δp</th><th></th></tr></thead><tbody id="studyRows"></tbody></table></div>
+  <div class="study-card"><h3>Permeability reduced by 50% — rate ceiling</h3><p id="lowKExplanation">—</p><div class="formula">q<sub>max</sub> = q<sub>ref</sub> (Δp<sub>max</sub>/Δp<sub>ref</sub>) (μ<sub>ref</sub>/μ<sub>min</sub>) (k<sub>low</sub>/k<sub>ref</sub>)</div><div id="lowKVerification" class="callout">—</div></div>
+  <div class="study-card"><h3>Your own scenario — edit before submitting</h3><p>Change μ<sub>o</sub>, k or q to a value not used in the required studies. Record your prediction <b>before</b> viewing the result, then independently check two outputs.</p>
+   <div class="input-grid own-grid"><label>Own oil viscosity μ<sub>o</sub> (cP)<input id="ownMuo" type="number" value="13" step="any"></label><label>Own k (mD)<input id="ownK" type="number" value="110" step="any"></label><label>Own q (reservoir m³/day)<input id="ownQ" type="number" value="125" step="any"></label></div>
+   <p class="hint">125 m³/day is a demonstration input, not evidence of your personal scenario.</p>
+   <div id="ownResults" class="callout">Record your prediction under Checks &amp; help, then click Preview.</div><div class="button-row"><button id="previewOwn" type="button">Preview own result</button><button id="applyOwn" class="softbtn" type="button">Apply own scenario to calculator</button></div>
+  </div>
+  <div class="study-card"><h3>What do these results mean?</h3><p>Higher oil viscosity increases the injectant viscosity needed for M ≤ 1. Lower permeability increases segment pressure drop and may make the two limits incompatible at the original rate. IFT × 0.10 reduces the capillary pressure scale to 10% of its starting value—but <b>no change in S<sub>or</sub> or recovery is calculated</b>.</p></div>
+ </section>
+ <section class="panel" id="evidence" hidden>
+   <div class="section-title"><div><h2>Checks, manual work &amp; submission</h2><p>These make the website verifiable. Your personal work must be completed by you.</p></div><button id="runChecks" type="button">Run verification checks</button></div>
+   <div id="checks" class="checkbox">Click “Run verification checks” to compare expected and calculated results.</div>
+   <h3>Six manual-to-tool comparisons</h3><p>Tool values are computed from Case D baseline. Enter numbers from your <b>own handwritten calculations</b>. Differences update automatically.</p>
+   <div class="table-scroll"><table><thead><tr><th>Quantity</th><th>Tool value</th><th>Your manual value</th><th>Difference (tool − manual)</th></tr></thead><tbody id="manualRows"></tbody></table></div>
+   <h3>Personal learning record</h3><div class="learning-grid">
+    <label>Initial predictions (before testing)<textarea id="predictions" placeholder="Predict the effect of higher μinj, lower k and higher Ev. Write your first thoughts."></textarea></label>
+    <label>What I learned / confirmed — example 1<textarea id="reflection1" placeholder="Earlier thought → reading or test → numeric result → interpretation."></textarea></label>
+    <label>My own scenario and two independent checks<textarea id="ownEvidence" placeholder="My chosen input, prediction BEFORE calculation, two substitutions with units, and comparison."></textarea></label>
+    <label>What I learned / confirmed — example 2<textarea id="reflection2" placeholder="Use your own scenario as part of this reflection."></textarea></label>
+    <label>Three engineering claims — my corrections<textarea id="claimsEvidence" placeholder="Explain why M is not fw or recovery, why higher viscosity raises Δp, and why Sor reduction is not automatically predicted."></textarea></label>
+    <label>Implementation and assistance note<textarea id="implementationEvidence" placeholder="Explain which inputs feed compute(), how one equation was checked, AI/tool assistance and what you verified yourself."></textarea></label>
+    <label>My one-page summary notes<textarea id="summaryEvidence" placeholder="My recommendation, baseline evidence, what the sensitivities showed, two limitations, required extra data."></textarea></label>
+   </div>
+   <div class="button-row"><button id="saveNotes" type="button">Save notes in this browser</button><button class="softbtn" id="downloadNotes" type="button">Download learning record (TXT)</button><button class="softbtn" id="downloadSnapshot" type="button">Download results (CSV)</button></div>
+   <p class="hint">Browser notes are stored locally on this device only. Download them to avoid losing them.</p>
+   <h3>Correct these three false engineering claims</h3><ol class="claims"><li><b>“M = 0.8 means f<sub>w</sub> = 0.8 and recovery = 80%.”</b> Wrong: M compares two front states; local f<sub>w</sub> uses one saturation; recovery is E<sub>v</sub>E<sub>D</sub>. Test Case D: M = 0.8125, f<sub>w</sub> ≈ 0.41935, E ≈ 39.86%.</li><li><b>“Doubling injectant viscosity halves pressure drop.”</b> Wrong under this fixed-rate segment model: Δp is directly proportional to μ<sub>inj</sub>, so it doubles. Compare 2 cP and 4 cP.</li><li><b>“Polymer automatically reduces S<sub>or</sub> by 30%, adding 30 percentage points of recovery.”</b> Wrong: the assigned screening keeps S<sub>or</sub> and E<sub>v</sub> fixed. Incremental recovery needs new lab and field evidence.</li></ol>
+   <h3>Sources: four course references and application</h3>
+   <ol class="references">
+    <li><a target="_blank" rel="noopener" href="references.html#macroscopic-displacement-efficiency-v5">Macroscopic Displacement Efficiency, PDF pp. 5–11</a> — use E<sub>v</sub>, E<sub>D</sub> and inventory balance to separate contacted residual and bypassed oil.</li>
+    <li><a target="_blank" rel="noopener" href="references.html#displacement-in-linear-systems-v8">Displacement in Linear Systems, PDF p. 16</a> — use same-state phase mobilities to calculate local fractional flow.</li>
+    <li><a target="_blank" rel="noopener" href="references.html#mobility-ratio-v03">Mobility Ratio, PDF pp. 6, 8, 10, 19</a> — compare front-endpoint mobilities and relate viscosity control to pressure cost.</li>
+    <li><a target="_blank" rel="noopener" href="references.html#miscible-displacement-v4">Miscible Displacement, PDF pp. 3–6</a> — apply p<sub>c</sub> = 2σcosθ/r; do not use the ratio to invent a recovery increment.</li>
+   </ol>
+   <h3>Printable project resources</h3>
+   <div class="resource-grid"><a href="references.html#case-d-calculation-reference" target="_blank" rel="noopener">Case D verified calculation guide</a><a href="references.html#manual-worksheet-blank" target="_blank" rel="noopener">Blank manual-work pages</a><a href="references.html#learning-record-worksheet" target="_blank" rel="noopener">Learning-record worksheet</a><a href="references.html#project-brief" target="_blank" rel="noopener">Project instructions</a><a href="references.html#grading-rubric" target="_blank" rel="noopener">Grading rubric</a><a href="references.html#case-d-summary-example-not-for-direct-submission" target="_blank" rel="noopener">Summary example (not for direct submission)</a><a href="resources/Case_D_Saved_Scenarios_Reference.csv" download>Saved Case D reference scenarios</a></div>
+   <h3>What the result can and cannot claim</h3><p>The website is a <b>viscosity and segment-pressure screening tool</b>, not a reservoir simulator. It does not predict new contact E<sub>v</sub>, residual saturation S<sub>or</sub>, production history, polymer rheology, fracture pressure, or incremental recovery. Before a field decision, collect measured polymer viscosity/rheology, relative permeability, injectivity and pressure limits, and reservoir contact/heterogeneity evidence.</p>
+   <h3>How to use</h3><ol class="references"><li>Enter or keep Case D inputs on the first tab.</li><li>Read the recommended trial value, M, Δp, pressure margin and graphs.</li><li>Explore the four topics and their linked course references.</li><li>Run every scenario independently from baseline; export graphs and scenario CSV.</li><li>Make your manual calculations, run checks, compare six values, and write your own learning record and ≤1-page summary.</li></ol>
+   <div class="callout">AI assistance is permitted for web design and code. This project still requires your own handwritten work, genuine predictions, tool use and verification. No auto-filled text is presented as your personal learning evidence.</div>
+ </section>
+</main>
+<footer><div class="shell"><span>EOR Project Calculator · Case D · PNGE5212</span><span>GitHub Pages · Editable HTML/CSS/JavaScript · Case D teaching model</span></div></footer>
+</body>
+</html>
