@@ -27,7 +27,9 @@ These are **teaching-model screening results**, not field recovery forecasts.
 - `index.html`: base layout, full numerical computation engine and primary views.
 - `site-upgrade.js`: clickable overview, separated concept views, equation/input/manual traceability, learning export.
 - `site-upgrade.css`: responsive map and detail styles.
-- `references.html`: four instructor course sources, actual lecture filenames and PDF viewer pages; no public copies of lecture PDFs.
+- `references.html`: four course sources and direct links to publicly displayed cited slide pages.
+- `slide-reference.html` and `slides/*.svg`: nine exact original lecture-page graphics for the relevant topic references. Only the selected pages are hosted, not the complete lecture PDFs.
+- `manual-slides.js` and `manual-slides.css`: expanding numeric substitutions and the course slide link cards.
 - `resources/Case_D_Saved_Scenarios_Reference.csv`: reference saved sensitivity inputs/outputs.
 - `RUBRIC_COVERAGE.md`: implementation audit, and student tasks still outstanding.
 
@@ -40,10 +42,8 @@ The modeled Δp is for a specified aqueous-filled injection segment, **not** the
 
 ## Course slide links and manual evidence
 
-The four concept views now contain **exact PDF viewer-page links**. Each points to `slide-reference.html?course=...&page=...`, which names the verified course PDF and cited page. Because this public GitHub repository does not host the university lecture PDFs, the reader selects their authorized local PDF to open the cited page. This file stays in their own browser; nothing is uploaded.
+The relevant original lecture pages are now public on this website. Click a course reference in a module or use the `references.html` page to open the corresponding original page without uploading a PDF. Nine relevant pages from the four lecture sources were published as vector graphics, preserving their diagrams and equations.
 
-Under each concept, expand **Show calculation steps and numerical substitutions** to see live input-dependent workings for oil inventory, endpoint M, local fractional flow, pressure feasibility, and capillary scale. The sensitivity tab also shows independent Case D examples for high oil viscosity, low permeability, qmax, and the student's own 125 m³/day scenario.
+Each concept also includes a collapsible, live **Show calculation steps and numerical substitutions** section. These computational examples are useful reference checks but **do not replace independent handwritten work**. Submit the original handwritten calculation PDF separately; it is not posted to the public website. The previous optional step-by-step guide and blank workbook pages have been removed from this site.
 
-These computed examples are references, **not evidence of independently handwritten calculations**. The final private submission should include the original handwritten workbook with pages 2–10 as applicable. Under **Manual & checks**, a user can select that PDF locally to navigate its pages, without posting it publicly.
-
-Related files: `manual-slides.js`, `manual-slides.css`, `slide-reference.html`, and `references.html`.
+Course documents should only be redistributed publicly with appropriate permission.
