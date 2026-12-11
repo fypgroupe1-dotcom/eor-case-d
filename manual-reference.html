@@ -1,0 +1,42 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Handwritten Case D EOR manual calculation pages and verification evidence.">
+<title>EOR Case D · Handwritten Manual Calculations</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.6 system-ui,-apple-system,Arial,sans-serif;background:#f5f8fb;color:#1e354b;margin:0}header{background:linear-gradient(110deg,#173d5c,#25678e);color:white;padding:24px 16px}header>div,main,footer>div{max-width:1000px;margin:auto}h1{margin:4px 0;font-size:clamp(24px,4vw,35px)}header p{margin:0;color:#e2f0fa}main{padding:22px 15px 70px}a{color:#215f95}.back{display:inline-block;text-decoration:none;background:#e7f1f8;border-radius:8px;padding:9px 12px;margin-bottom:16px;font-weight:700}.card{background:#fff;border:1px solid #d7e4ee;padding:20px;border-radius:12px;box-shadow:0 5px 22px #1c456610}.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}.top h2{margin:2px 0}.note{background:#edf6fc;border-left:3px solid #4387b7;padding:10px 13px;border-radius:6px;font-size:13px;margin:12px 0}.pager{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 18px}.pager a{font-size:12px;padding:7px 10px;border:1px solid #d0e0ee;background:#f4f9fc;text-decoration:none;border-radius:6px;font-weight:700}.pager a[aria-current]{color:white;background:#215e96;border-color:#215e96}.imgframe{overflow:auto;border:1px solid #dbe5ee;border-radius:8px;background:white;text-align:center}.imgframe img{max-width:100%;height:auto;width:auto;display:inline-block;vertical-align:top}.controls{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.controls a{background:#215e96;color:#fff;border-radius:7px;text-decoration:none;padding:8px 12px;font-weight:700;font-size:13px}.controls a.subtle{background:#e8f1f8;color:#24587b}.meta{color:#5b7286;font-size:12px}footer{border-top:1px solid #dee9f2;background:white;color:#5e7487;font-size:12px;padding:18px 15px}@media(max-width:600px){.card{padding:13px}.pager a{padding:7px 8px}}
+</style></head><body>
+<header><div><small>PNGE5212 · Case D · Student Evidence</small><h1>Handwritten Calculations</h1><p>Original numerical work and screenshots · Browse pages by topic</p></div></header>
+<main><a class="back" href="index.html">← Back to EOR calculator</a><section class="card"><div class="top"><h2 id="title">Manual calculation page</h2><span class="meta" id="count">PDF page</span></div>
+<p id="description"></p><p class="note">These are images of the student's submitted handwritten Case D workbook, not computer-generated replacements. The personal name on the original first page is hidden on this public version. The final blank page is omitted.</p>
+<nav aria-label="Manual page selector" class="pager" id="pager"></nav>
+<div class="imgframe"><img id="pageImage" loading="eager" alt="Original handwritten EOR calculation page"></div>
+<div class="controls" id="controls"></div><p class="meta">For grading, compare these handwritten pages to the corresponding live calculator results and the Learning Record. Numbers shown here are from the submitted calculation file.</p>
+</section></main><footer><div>PNGE5212 · Case D · Original scanned handwriting · Public evidence copy (name redacted on page 1).</div></footer>
+<script>
+const pages={
+ 1:['Initial predictions','Initial qualitative predictions for viscosity, permeability and contacted fraction.'],
+ 2:['Oil inventory and recovery','Initial oil, produced oil, residual oil, bypassed oil, closure and recovery factor.'],
+ 3:['Mobility and pressure formulas','Endpoint M and pressure equations, water and selected-viscosity substitutions, and bounds.'],
+ 4:['Trial screening, local fw and IFT','Six trial viscosities, local fractional flow at Sw*=0.50 and capillary-pressure scale.'],
+ 5:['Sensitivities and rate ceiling','Oil viscosity +50%, permeability −50%, independent limits and low-k qmax.'],
+ 6:['Own-rate scenario','Student scenario at q=125 reservoir m³/day, predictions and manual checks.'],
+ 7:['Manual–tool comparison','Six manual-calculation comparisons with the interactive tool.'],
+ 8:['Tool checks and engineering claims','Reference pressure, Ev=1, doubled injectant viscosity, invalid inputs and claim corrections.'],
+ 9:['Verification screenshots (part 1)','Screenshots of the reference pressure, full contact, doubled viscosity and invalid Ev test.'],
+ 10:['Verification screenshots (part 2)','Screenshot showing invalid permeability rejection (k=0).']
+};
+const P=new URLSearchParams(location.search), requested=Number(P.get('page'))||2, p=pages[requested]?requested:2;
+const image='manual-pages/page-'+String(p).padStart(2,'0')+'.svg';
+document.title='Handwritten Calculations · PDF page '+p;
+document.getElementById('title').textContent=pages[p][0];
+document.getElementById('count').textContent='Original PDF page '+p+' of 11';
+document.getElementById('description').textContent=pages[p][1];
+document.getElementById('pageImage').src=image;
+document.getElementById('pageImage').alt='Original handwritten Case D EOR PDF page '+p+': '+pages[p][0]+'.';
+document.getElementById('pager').innerHTML=Object.keys(pages).map(i=>'<a href="?page='+i+'" '+(+i===p?'aria-current="page"':'')+'>'+i+'</a>').join('');
+const ctl=document.getElementById('controls');let nav=[];
+if(p>1)nav.push('<a class="subtle" href="?page='+(p-1)+'">← Previous page</a>');
+nav.push('<a href="'+image+'" target="_blank" rel="noopener">Open full-size image ↗</a>');
+if(p<10)nav.push('<a href="?page='+(p+1)+'">Next page →</a>');
+ctl.innerHTML=nav.join('');
+</script></body></html>
