@@ -51,7 +51,7 @@ function addNavigation(){
  document.querySelectorAll('#concepts [data-anchor]:not(.topic), #screen [data-anchor]').forEach(btn=>btn.addEventListener('click',()=>openTopic(btn.dataset.anchor)));
  document.querySelectorAll('#concepts article.concept').forEach(a=>{
    a.hidden=true;const t=TOPICS[a.id];if(!t)return;
-   const note=make('div','trace-card',`<h4>Trace this calculation</h4><div class="trace-grid"><div><b>Variables & units</b><p>${t.defs}</p></div><div><b>Assumptions</b><p>${t.assume}</p></div><div><b>My manual-work location</b><p>${t.manual}</p></div><div><b>Course source and application</b><p>${t.source}</p><p>This topic supplies the equation for the live results above, under the stated Case D assumptions.</p></div></div><div class="detail-shortcuts"><button class="minor" data-related="screen" type="button">Open live calculator</button><button class="minor" data-related="evidence" type="button">Compare with my manual work</button></div>`);
+   const note=make('div','trace-card',`<h4>Variables and assumptions</h4><div class="trace-grid"><div><b>Variables & units</b><p>${t.defs}</p></div><div><b>Model assumptions</b><p>${t.assume}</p></div></div><div class="detail-shortcuts"><button class="minor" data-related="screen" type="button">Open live calculator</button><button class="minor" data-related="evidence" type="button">View verification results</button></div>`);
    const heading=a.querySelector('h3');heading.after(note);
    note.querySelectorAll('[data-related]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.related,b.dataset.related==='evidence'?'manualGuide':undefined);}));
 
