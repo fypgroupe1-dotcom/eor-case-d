@@ -44,6 +44,6 @@ The modeled Δp is for a specified aqueous-filled injection segment, **not** the
 
 The relevant original lecture pages are now public on this website. Click a course reference in a module or use the `references.html` page to open the corresponding original page without uploading a PDF. Nine relevant pages from the four lecture sources were published as vector graphics, preserving their diagrams and equations.
 
-Each concept also includes a collapsible, live **Show calculation steps and numerical substitutions** section. These computational examples are useful reference checks but **do not replace independent handwritten work**. Submit the original handwritten calculation PDF separately; it is not posted to the public website. The previous optional step-by-step guide and blank workbook pages have been removed from this site.
+Each concept also includes a collapsible, live **Show calculation steps and numerical substitutions** section. These computational examples are useful reference checks but **do not replace independent handwritten work**. The original handwritten calculation PDF pages 1–10 are now viewable publicly as page images at `manual-reference.html` (the student's name was hidden on page 1, and the empty final page was excluded). The student's full original PDF should still be included in the final submitted ZIP if required by the professor. The previous optional step-by-step guide and blank workbook pages have been removed from this site.
 
 Course documents should only be redistributed publicly with appropriate permission.
