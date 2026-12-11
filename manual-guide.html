@@ -1,0 +1,837 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Case D Manual Work — 19-Page Step-by-Step Guide</title><style>:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f5f8fb;color:#192b40;font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}header{background:linear-gradient(120deg,#153954,#246c97);color:#fff;padding:34px 24px}header .inner,main,footer .inner{max-width:1030px;margin:auto}header h1{font-size:clamp(27px,5vw,40px);line-height:1.16;margin:6px 0 8px}header p{margin:0;color:#deedf8}main{padding:18px 20px 65px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0 25px}.actions a,.actions button{background:#215e96;color:#fff;text-decoration:none;border:0;border-radius:8px;padding:10px 14px;font-weight:700;cursor:pointer;font:inherit}.actions .alt{background:#e4eef6;color:#20547d}.panel,.page{background:#fff;border:1px solid #d5e3ed;border-radius:12px;padding:21px 24px;margin-bottom:19px;box-shadow:0 5px 20px #274e7110}.panel h2{margin:0 0 10px;font-size:21px}.contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.contents a{display:flex;gap:9px;align-items:baseline;padding:8px 10px;border-radius:7px;background:#f0f6fb;text-decoration:none;color:#1d4a71;font-weight:650;font-size:13px}.contents span{background:#dceaf6;padding:1px 7px;border-radius:5px;min-width:28px;text-align:center}.page{scroll-margin-top:15px}.page h2{font-size:22px;margin:4px 0 16px}.phead{display:flex;justify-content:space-between;gap:15px;color:#587189;font-size:12px;font-weight:750}.phead a{color:#28628d}.page pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12px;line-height:1.6;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#253a50}.note{padding:13px 15px;background:#edf5fc;border-left:3px solid #3987bb;border-radius:7px;font-size:13px}footer{padding:20px;background:#fff;border-top:1px solid #dde8ef;color:#698095;font-size:13px}@media(max-width:650px){main{padding:14px 11px 50px}.panel,.page{padding:16px}.contents{grid-template-columns:1fr}.page h2{font-size:20px}.page pre{font-size:11px}}@media print{header{background:#fff;color:#000;padding:0}.actions,.contents,.phead a{display:none}.panel{display:none}.page{border:0;box-shadow:none;break-after:page;margin:0;padding:0}.page pre{font-size:10px;white-space:pre-wrap}body{background:#fff}}</style></head><body><header id="top"><div class="inner"><small>PNGE5212 · EOR Bonus Project · Case D</small><h1>Manual Work & Verification Guide</h1><p>19-step reference you can read on the website or print to PDF.</p></div></header><main><div class="actions"><a href="index.html">← EOR Calculator</a><button class="alt" onclick="window.print()">Print / Save as PDF</button></div><div class="panel"><h2>Start with the right document</h2><p>This guide gives example calculations, expectations and rubrics for your assigned Case D (ID digit 3). Perform your own handwritten calculations, run checks, and record your genuine observations. The numerical solutions here are checking references, not evidence of work you have personally carried out.</p><p class="note"><strong>To download without ChatGPT links:</strong> Open this page in a desktop browser → choose <em>Print / Save as PDF</em> → Destination: <em>Save as PDF</em>. On a phone, use your browser's Share → Print / Save option.</p></div><div class="panel"><h2>Quick contents</h2><div class="contents"><a href="#p1"><span>1</span>Start here</a><a href="#p2"><span>2</span>The exact order to work in</a><a href="#p3"><span>3</span>Case D inputs and equations</a><a href="#p4"><span>4</span>B1 — Oil inventory</a><a href="#p5"><span>5</span>B2 — Six mobility ratios</a><a href="#p6"><span>6</span>B3 — Six pressure drops</a><a href="#p7"><span>7</span>B4 — Local fractional flow and capillary ratio</a><a href="#p8"><span>8</span>Oil-viscosity sensitivity (+50%)</a><a href="#p9"><span>9</span>Permeability sensitivity (−50%)</a><a href="#p10"><span>10</span>IFT sensitivity and own scenario</a><a href="#p11"><span>11</span>Six manual-versus-tool comparisons</a><a href="#p12"><span>12</span>Four required tool checks</a><a href="#p13"><span>13</span>Concept map and scientific connections</a><a href="#p14"><span>14</span>Four course references</a><a href="#p15"><span>15</span>Three engineering claims</a><a href="#p16"><span>16</span>Learning record</a><a href="#p17"><span>17</span>Website screenshots</a><a href="#p18"><span>18</span>One-page engineering summary</a><a href="#p19"><span>19</span>Final submission checklist</a></div></div><section class="page" id="p1"><div class="phead"><span>PAGE 1 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Start here</h2><pre>EOR CASE D
+ Manual work + learning evidence
+ Step-by-step project completion guide
+ PNGE5212 · Secondary and Enhanced Oil Recovery
+
+ Assigned case: D · Last student ID digit: 3 · Project format: interactive website with independent written
+ evidence.
+
+ Working website: https://fypgroupe1-dotcom.github.io/eor-case-d/
+
+ Rubric alignment: A1–A4, B1–B5, C1–C5, D1–D4, E1–E2 (20 indicators × 0.25 mark = 5 marks).
+
+
+
+
+         Inputs                   Four                     Manual                     Verify                  Decide &amp;
+         Case D                  modules                   working                   &amp; record                  submit
+
+
+
+
+ How to use this document
+ Use the explanations and computed values as references for checking. Work each calculation
+ independently, show your substitutions and units in your own handwriting, then open the website to
+ compare. Record actual outcomes; do not invent tests, old predictions or reflections.
+
+ This guide separates what to write, what number to expect, and what to verify on the live tool.
+
+
+
+   Deliverable                         Your responsibility
+
+   Manual Calculations PDF             Handwriting/scan: baseline, sensitivities, qmax, capillary ratio, own case, units.
+
+   Learning Record PDF                 Actual predictions, 4 course sources, 3 scientific links, 6 comparisons, 4 checks, 2
+                                       reflections, code explanation.
+
+   One-page summary PDF                Case D recommendation, studies, scientific caveats, 2 limits, necessary field data.
+
+   Tool + outputs                      Editable website source, saved scenarios, plots, README, working public URL.
+
+
+ Source: EOR Bonus Project Student Brief, PDF viewer pp. 1–7; EOR tool assessment rubric, PDF viewer pp. 1–2.</pre></section>
+<section class="page" id="p2"><div class="phead"><span>PAGE 2 / 19</span><a href="#top">Back to contents ↑</a></div><h2>The exact order to work in</h2><pre>1 The exact order to work in
+ Follow the steps below rather than writing the report first. Every required sensitivity starts from the
+ original Case D baseline.
+
+ 1. Record before-testing predictions. Higher injectant viscosity, lower permeability, and higher
+ contacted fraction: predict what should change. Keep your first thoughts.
+
+ 2. Hand-calculate the baseline. Oil inventory, M for six viscosities, pressure for six viscosities,
+ continuous bounds, selected local fw, and IFT ratio.
+
+ 3. Run the website baseline. Open Overview &amp; map, then Calculator. Check all outputs and capture
+ saved plots / input settings.
+
+ 4. Hand-calculate the sensitivity studies. Oil viscosity +50%, permeability -50%, low-k qmax, IFT
+ 0.10, and your own changed parameter.
+
+ 5. Run sensitivity and required checks. Compare results, save scenarios, test reference pressure,
+ Ev=1, doubled injectant viscosity, invalid k/Ev.
+
+ 6. Complete learning evidence. Four reading references, three scientific links, six manual/tool
+ comparisons, two honest reflections and explanation of code logic.
+
+ 7. Write one-page engineering summary. Choose and justify viscosity; explain what is calculated
+ versus inferred; limitations and data.
+
+ 8. Package + test the final ZIP. Editable site and assets + manual PDF + learning PDF + summary
+ PDF + plot files + README.
+
+ Before calculating: initial predictions (write your own words)
+
+   Change                            Your prediction before running             Why?
+
+   Injectant viscosity increases     ________________________________           _____________________
+
+   Permeability decreases            ________________________________           _____________________
+
+   Contacted fraction Ev             ________________________________           _____________________
+   increases
+
+
+ Accuracy note: The brief allows either an initially correct or incorrect prediction. If you have already
+ seen a baseline result, do not pretend a new baseline prediction was written beforehand. You can make
+ and record a genuine prediction before an untested own scenario.</pre></section>
+<section class="page" id="p3"><div class="phead"><span>PAGE 3 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Case D inputs and equations</h2><pre>2 Fixed Case D data and formula map
+   Case D / common input                        Value                                           Interpretation
+
+   Oil viscosity, μo                            13 cP                                           Assigned case D
+
+   Permeability, k                              110 mD                                          Assigned case D
+
+   Contact fraction, Ev                         0.62                                            Current snapshot; not
+                                                                                                changed by viscosity trial
+
+   Injection q                                  100 reservoir m³/day                            Fixed in baseline
+
+   PV                                           100,000 reservoir m³                            Total pore volume
+
+   Soi / Sor                                    0.70 / 0.25                                     Before flooding / contacted
+                                                                                                residual
+
+   Bo                                           1.20 reservoir m³ / stock-tank m³               Convert produced oil to stock
+                                                                                                tank
+
+   Endpoint krw / kro                           0.30 / 0.80                                     Behind-front water /
+                                                                                                ahead-front oil
+
+   Local krw* / kro*                            0.10 / 0.30                                     Same Sw* = 0.50
+
+   Water μw                                     1.0 cP                                          Water baseline viscosity
+
+   Trial μinj                                   1, 2, 4, 6, 8, 10 cP                            Only these six count as listed
+                                                                                                trials
+
+   Δpref; μref; kref; qref                      0.50 MPa; 1 cP; 100 mD; 100 m³/day              Calibrated reference
+                                                                                                segment
+
+   Segment limit                                4.0 MPa                                         Segment only; NOT
+                                                                                                fracture/BHP/field pressure
+
+   IFT multiplier fσ                            1.0 baseline, 0.10 IFT study                    Capillary pressure scale ratio
+
+
+
+ Which formula belongs to which module?
+
+   Module                         Equations
+
+   Oil inventory                  Initial = PV·Soi; Produced = PV·Ev·(Soi−Sor); residual = PV·Ev·Sor; bypass =
+                                  PV·(1−Ev)·Soi.
+
+   Mobility                       M = (krw,end/μinj) / (kro,end/μo); local fw = (krw*/μinj)/[(krw*/μinj)+(kro*/μo)].
+
+   Pressure                       Δp = Δpref(μinj/μref)(kref/k)(q/qref); μmin from M≤1; μmax from Δp≤limit.
+
+   Capillary                      pc = 2σcosθ/r; pc,new / pc,initial = fσ (fixed r and θ).
+
+
+
+ Units checkpoint
+ Oil inventory and production until Bo division: reservoir m³. After conversion: stock-tank m³. M, fw, Ev,
+ ED, E and pc ratio: dimensionless. Pressure: MPa. Viscosity: cP. Rate: reservoir m³/day.</pre></section>
+<section class="page" id="p4"><div class="phead"><span>PAGE 4 / 19</span><a href="#top">Back to contents ↑</a></div><h2>B1 — Oil inventory</h2><pre>3 Manual calculations B1 — oil inventory
+ Write these equations yourself, with the Case D substitutions, on the first page of your handwritten PDF.
+ This is a snapshot volume balance, not predicted production from increased viscosity.
+
+
+    Initial oil = PV × Soi = 100,000 × 0.70 = 70,000 reservoir m³
+
+
+    Contacted pore volume = PV × Ev = 100,000 × 0.62 = 62,000 reservoir m³
+
+
+    Produced oil = PV × Ev × (Soi − Sor) = 100,000 × 0.62 × (0.70 − 0.25) = 27,900 reservoir m³
+
+
+    Residual oil in contacted pores = PV × Ev × Sor = 100,000 × 0.62 × 0.25 = 15,500 reservoir m³
+
+
+    Bypassed oil = PV × (1 − Ev) × Soi = 100,000 × 0.38 × 0.70 = 26,600 reservoir m³
+
+ Closure (must show): 27,900 + 15,500 + 26,600 = 70,000 reservoir m³. Difference = 0.
+
+ Case D oil inventory: 70,000 reservoir m³
+
+
+
+
+                     Produced                               Residual                             Bypassed
+                      27,900                                 15,500                               26,600
+
+
+    Stock-tank produced oil = 27,900 / Bo = 27,900 / 1.20 = 23,250 stock-tank m³
+
+
+    ED = (Soi − Sor)/Soi = 0.45/0.70 = 0.642857 = 64.29%
+
+
+    Overall recovery E = Ev × ED = 0.62 × 0.642857 = 0.398571 = 39.86%
+
+
+
+ Explain in one or two sentences
+ Contacted residual oil is oil remaining in pores already reached by displacing fluid. Bypassed oil is oil
+ in pores not yet contacted. Higher mobility control might improve contact, but the brief supplies no new
+ Ev or Sor, so this model cannot predict additional production from changing viscosity.
+
+ Rubric B1/A4. Course source: Macroscopic_Displacement_Efficiency_V5.pdf, PDF viewer pp. 5–11.</pre></section>
+<section class="page" id="p5"><div class="phead"><span>PAGE 5 / 19</span><a href="#top">Back to contents ↑</a></div><h2>B2 — Six mobility ratios</h2><pre>4 Manual calculations B2 — six mobility ratios
+ State the two endpoint saturation states
+ Behind the displacement front: water endpoint krw,end = 0.30. Ahead of the front: oil endpoint kro,end
+ = 0.80. These are different saturation states. Same rock permeability k cancels from the ratio.
+
+
+    M = (krw,end/μinj) / (kro,end/μo) = (0.30/μinj)/(0.80/13) = 4.875/μinj
+
+
+
+ Show two full handwritten substitutions
+
+    Water, μinj = 1 cP: M = (0.30/1)/(0.80/13) = 4.875
+
+
+    Selected, μinj = 6 cP: M = (0.30/6)/(0.80/13) = 0.8125
+
+
+   μinj (cP)                           Endpoint M                                   Meets M ≤ 1?
+
+   1                                   4.87500                                      No
+
+   2                                   2.43750                                      No
+
+   4                                   1.21875                                      No
+
+   6                                   0.81250                                      Yes
+
+   8                                   0.609375                                     Yes
+
+   10                                  0.48750                                      Yes
+
+
+
+ Derive the minimum CONTINUOUS viscosity
+
+    M ≤ 1 ⇒ (0.30/μinj)/(0.80/13) ≤ 1 ⇒ μinj ≥ (0.30 × 13)/0.80 = 4.875 cP
+
+ This continuous lower bound does not mean 4.875 cP is in the six tested values. Among the grid values,
+ the first satisfying the M rule is 6 cP. But pressure must also be checked.
+
+ Rubric B2/A3. Source: 4- Concept of Mobility Ratio_V03.pdf PDF viewer pp. 4, 6, 8; compare local vs endpoint definitions.</pre></section>
+<section class="page" id="p6"><div class="phead"><span>PAGE 6 / 19</span><a href="#top">Back to contents ↑</a></div><h2>B3 — Six pressure drops</h2><pre>5 Manual calculations B3 — six pressure drops
+ The specified pressure is the drop across an already aqueous-filled injection segment, calibrated
+ from the supplied Darcy reference. It is not the pressure drop of the entire waterflood or the reservoir
+ fracture pressure.
+
+
+    Δp = (0.50 MPa) × (μinj/1 cP) × (100 mD/110 mD) × (100/100)
+
+
+    At Case D baseline k and q: Δp = 0.454545 × μinj MPa (μinj numerical value in cP)
+
+
+
+ Show full substitutions at 1 cP and selected 6 cP
+
+    Water 1 cP: Δp = 0.50 × (1/1) × (100/110) × (100/100) = 0.45455 MPa
+
+
+    Selected 6 cP: Δp = 0.50 × (6/1) × (100/110) × (100/100) = 2.72727 MPa
+
+
+   μinj (cP)                M                           Δp (MPa)                     Both constraints?
+
+   1                        4.87500                     0.45455                      No: M
+
+   2                        2.43750                     0.90909                      No: M
+
+   4                        1.21875                     1.81818                      No: M
+
+   6                        0.81250                     2.72727                      YES
+
+   8                        0.60938                     3.63636                      YES
+
+   10                       0.48750                     4.54545                      No: pressure
+
+
+
+ Pressure bound and intersection
+
+    Δp ≤ 4 ⇒ μinj ≤ (4/0.50) × (110/100) × (100/100) × 1 = 8.800 cP
+
+
+    Continuous feasible μinj = [μmin, μmax] = [4.875, 8.800] cP
+
+
+
+
+                                                                   Continuous feasible interval
+
+
+       0 cP                                                4.875             6               8      8.8   10
+
+
+
+        Orange dots: 6 and 8 cP are feasible trials. Lowest = 6 cP.
+
+
+ Feasible listed trial values: 6 and 8 cP. Lowest feasible listed trial: 6 cP. Pressure margin = 4 − 2.72727
+ = 1.27273 MPa. Do not confuse the continuous interval with the trial list.
+
+ Rubric B3, D1. Student brief PDF viewer pp. 3–5.</pre></section>
+<section class="page" id="p7"><div class="phead"><span>PAGE 7 / 19</span><a href="#top">Back to contents ↑</a></div><h2>B4 — Local fractional flow and capillary ratio</h2><pre>6 Manual calculations B4 — local fw and capillary
+ ratio
+ Local water fractional flow is NOT endpoint M
+ Use both relative permeabilities at the same Sw* = 0.50: krw* = 0.10 and kro* = 0.30. Ignore gravity
+ and capillary-pressure gradients in this local fw calculation, as instructed.
+
+
+    fw = (krw*/μinj) / [(krw*/μinj) + (kro*/μo)]
+
+
+    Water 1 cP: fw = (0.10/1)/[(0.10/1)+(0.30/13)] = 0.812500
+
+
+    Selected 6 cP: fw = (0.10/6)/[(0.10/6)+(0.30/13)] = 0.419355
+
+ Concept comparison: M(selected) = 0.8125, fw(selected) = 0.41935, and overall recovery = 0.39857.
+ They are different definitions; equality of any two numbers in another comparison can be accidental.
+
+ Capillary trapping: original scale versus IFT × 0.10
+
+    pc = 2σ cosθ / r ; fσ = σnew/σinitial ; (pc,new/pc,initial) = fσ, for same r and θ
+
+
+    At baseline fσ = 1.0 ⇒ capillary-pressure ratio = 1.0
+
+
+    For required IFT sensitivity fσ = 0.10 ⇒ capillary-pressure ratio = 0.10
+
+ This is a 90% reduction in capillary-pressure scale (1 − 0.10 = 0.90), not proof of lower Sor,
+ increased Ev, or 90% more recovered oil. You are not provided with laboratory data linking IFT to
+ incremental recovery.
+
+   Quantity                             What it tells you
+
+   M (endpoints)                        Potential viscosity stability contrast, behind versus ahead of front.
+
+   fw at Sw*                            Local water share of total flow, at the SAME saturation.
+
+   Ev                                   Current fraction of pore volume contacted.
+
+   ED                                   Local fraction of original oil removed in contacted pores.
+
+   pc ratio                             Scale of capillary pressure change; not additional production.
+
+
+ Rubric B4, A3, A4. Course: Mobility Ratio pp. 6–8; Miscible Displacement Processes_V4.pdf p. 4.</pre></section>
+<section class="page" id="p8"><div class="phead"><span>PAGE 8 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Oil-viscosity sensitivity (+50%)</h2><pre>7 Sensitivity 1 — oil viscosity increases 50%
+ Important: Restore ORIGINAL Case D first. Change only μo; maintain k = 110 mD, q = 100 reservoir
+ m³/day and Ev = 0.62. Do not carry the change into the next sensitivity.
+
+
+    New μo = 1.50 × 13 = 19.50 cP
+
+
+    Mobility lower bound μmin = (0.30 × 19.50)/0.80 = 7.3125 cP
+
+
+    Pressure upper bound μmax = 8 × (110/100) × (100/100) = 8.8000 cP
+
+
+    New continuous feasible interval = [7.3125, 8.8000] cP
+
+ Of the six listed trials, only 8 cP satisfies both rules. For 8 cP:
+
+
+    M = (0.30/8)/(0.80/19.50) = 0.9140625
+
+
+    Δp = 0.50 × 8 × (100/110) × 1 = 3.63636 MPa
+
+
+    Pressure margin = 4 − 3.63636 = 0.36364 MPa
+
+
+    Local fw at selected 8 cP = (0.10/8)/[(0.10/8)+(0.30/19.5)] = 0.448276
+
+
+
+ What you should interpret
+ Increasing oil viscosity makes the displacing fluid relatively more mobile at any fixed injected viscosity.
+ Therefore, a higher μinj is required to bring endpoint M to 1 or below. Pressure constraint unchanged
+ because the calibrated aqueous-filled segment pressure model does not include μo.
+
+ If a different edited input later creates a nonempty continuous interval without a feasible listed
+ value, manually choose an additional μinj inside the interval and check M and Δp. For the prescribed
+ +50% Case D study, 8 cP already works, so no additional off-grid value is required.
+
+ Website evidence: What-if studies → Oil viscosity +50%. Save the input/result table and note
+ the change from 6 cP to 8 cP.</pre></section>
+<section class="page" id="p9"><div class="phead"><span>PAGE 9 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Permeability sensitivity (−50%)</h2><pre>8 Sensitivity 2 — permeability decreases 50%
+ Restore original baseline μo = 13 cP and q = 100 reservoir m³/day. Change only k: 110 → 55 mD.
+
+
+    New k = 0.50 × 110 = 55 mD ; μmin remains 4.875 cP
+
+
+    Pressure upper bound μmax = 8 × (55/100) × (100/100) = 4.4000 cP
+
+ Because μmax (4.4) is below μmin (4.875), the continuous feasible interval is EMPTY at q = 100. This is
+ stronger than saying no trial fits. No continuous viscosity fits at this rate.
+
+ Check BOTH conflicting ends at the original 100 m³/day
+
+    At mobility lower limit 4.875 cP: M = 1.000, Δp = 0.50 × 4.875 × (100/55) = 4.43182 MPa &gt; 4
+
+
+    At pressure upper limit 4.400 cP: Δp = 4.000 MPa, M = 4.875/4.400 = 1.10795 &gt; 1
+
+
+
+ Derive the continuous rate ceiling, qmax
+ To allow any continuous μinj, the pressure limit must be satisfied at μinj = μmin = 4.875 cP. Solve
+ pressure equality for q:
+
+
+    qmax = qref × (Δpmax/Δpref) × (μref/μmin) × (k/kref)
+
+
+    qmax = 100 × (4/0.5) × (1/4.875) × (55/100) = 90.256410 reservoir m³/day
+
+
+
+ Mandatory checks at the mathematical limit
+
+    At k=55, q=qmax, μinj=4.875: M = 4.875/4.875 = 1.000
+
+
+    Δp = 0.50 × 4.875 × (100/55) × (90.25641/100) = 4.000 MPa
+
+
+    Pressure margin = 4.000 − 4.000 = ZERO MPa
+
+ At this rate there is no operating margin. At 90 m³/day, 4.875 cP gives Δp ≈ 3.98864 MPa; at 91 m³/day,
+ Δp ≈ 4.03295 MPa. Thus 90.2564 m³/day is a mathematical ceiling in this segment model, not a field
+ recommendation.
+
+ Critical: 4.875 cP is not on the six-value trial list, so none of the specified trial viscosities is feasible at
+ qmax; the ceiling is a continuous-viscosity calculation.
+
+ Rubric B5/D2. Student brief pp. 5–6.</pre></section>
+<section class="page" id="p10"><div class="phead"><span>PAGE 10 / 19</span><a href="#top">Back to contents ↑</a></div><h2>IFT sensitivity and own scenario</h2><pre>9 Sensitivity 3 + your own scenario
+ IFT = 0.10 — run independently from baseline
+ Restore baseline μo=13, k=110, q=100, Ev=0.62, then change only fσ to 0.10.
+
+
+    pc,new / pc,initial = fσ = 0.10 = 90% reduction in capillary-pressure scale
+
+ For this exercise do not change Sor, Ev, E, M or segment Δp based solely on fσ. The model does not
+ quantify recovery response to IFT.
+
+ Your OWN scenario — choose and predict first
+ Choose one new μo, k or q value not used in the assigned cases or required sensitivities. Example
+ of an allowable direction (not a mandatory scenario): increase q from 100 to 125 reservoir m³/day while
+ holding other baseline inputs fixed. Choose your own number, and record your prediction BEFORE
+ running it.
+
+ If you choose the sample q=125 scenario, checking reference:
+
+
+    μmin = 4.875 cP; μmax = 8 × (110/100) × (100/125) = 7.040 cP
+
+
+    At μinj=6 cP: M = 0.8125; Δp = 0.5 × 6 × (100/110) × (125/100) = 3.40909 MPa
+
+ The required learning evidence is your actual choice and actual experiment, checked in at least two
+ affected numerical outputs. For a q change, pressure and μmax are affected; M is unchanged at fixed μo
+ and μinj, so do not count M as one of two changed outputs.
+
+ Write BEFORE opening the website: parameter/value, direction of two expected output changes, and reasoning.
+
+
+
+ After running: manual value 1 + equation, manual value 2 + equation, tool values, differences, conclusion.</pre></section>
+<section class="page" id="p11"><div class="phead"><span>PAGE 11 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Six manual-versus-tool comparisons</h2><pre>10 Six required manual-to-tool comparisons
+ Make a table like this in your Learning Record PDF. The reference targets below are from the
+ lecture-defined Case D equations, not evidence that you personally ran the website. After performing
+ each manual calculation, enter your handwritten result, observe the website, calculate the difference
+ and note the manual PDF page.
+
+   Required output                     Checking target                         Where to read on site
+
+   Produced oil                        27,900 reservoir m³                     Overview / Oil inventory
+
+   M for water μ=1 cP                  4.875 dimensionless                     Calculator trial table
+
+   Δp at selected μ=6 cP               2.727273 MPa                            Calculator selected result
+
+   Local fw at μ=6 cP                  0.419355 dimensionless                  Calculator local fw
+
+   Low-k qmax at k=55 mD               90.256410 reservoir m³/day              What-if studies / low k
+
+   pc ratio fσ=0.10                    0.1000 dimensionless                    Capillary trapping / What-if
+
+
+
+ How to calculate each comparison difference
+
+    Difference = tool value − your manual value
+
+ Use consistent units and enough decimal places that a rounding difference is visible rather than called an
+ error. Example format only: Manual = ___, Tool = ___, Difference = ___. If nonzero, record cause and
+ action. Do not invent a zero difference without checking.
+
+   Output #        Manual result                Tool observed                Difference                   Handwritten
+                                                                                                          page
+
+   1               ____________                 ____________                 ________                     p.__
+
+   2               ____________                 ____________                 ________                     p.__
+
+   3               ____________                 ____________                 ________                     p.__
+
+   4               ____________                 ____________                 ________                     p.__
+
+   5               ____________                 ____________                 ________                     p.__
+
+   6               ____________                 ____________                 ________                     p.__
+
+
+
+ Evidence to keep
+ • A screenshot showing the editable input values in the calculator.
+
+ • Screenshots or exported plots with both constraint lines and the selected viscosity indicated.
+
+ • The saved scenario CSV and the hand-written pages linked by page number.
+
+ • Any mismatch, why it occurred and what you corrected (if any).</pre></section>
+<section class="page" id="p12"><div class="phead"><span>PAGE 12 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Four required tool checks</h2><pre>11 Four required tool tests (C1, C4, C5)
+ Run these tests yourself. For each, save a screenshot or visible output, record expected versus
+ observed, then restore baseline inputs before the next test.
+
+   Test / exact inputs                      Expected calculation                          What to record
+
+   1. Reference pressure μinj=1 cP,         Δp = 0.50 × 1 × (100/100) × 1 = 0.500         Observed MPa, pass/fail,
+   k=100 mD, q=100 reservoir m³/day         MPa                                           screenshot
+
+   2. Full contact Ev = 1 (baseline         Produced 45,000; residual 25,000; bypass      All four oil quantities, recovery,
+   Soi/Sor)                                 0; closure 70,000 reservoir m³; stock tank    closure, screenshot
+                                            37,500; E=64.286%
+
+   3. Double selected μinj 6 → 12 cP at     M: 0.8125 → 0.40625 (half); Δp: 2.72727 →     Record change in M AND Δp,
+   baseline k/q                             5.45455 MPa (double); infeasible by           selected value, screenshot
+                                            pressure
+
+   4. Invalid inputs k=0; then Ev=1.10      Both invalid; must warn/prevent valid         Exact warning shown,
+                                            engineering output rather than silently       screenshot; restore after each
+                                            compute
+
+
+
+ Extended input checks
+ Also verify rejection of nonpositive μinj, μo, q and fσ, as required by the brief. The minimum required
+ invalid tests for the learning record are k = 0 and Ev &gt; 1.
+
+ Copy this observation table into your learning record
+
+   Check          Expected                           Observed                            Evidence reference
+
+   1              __________                         __________                          Screenshot #____
+
+   2              __________                         __________                          Screenshot #____
+
+   3              __________                         __________                          Screenshot #____
+
+   4              __________                         __________                          Screenshot #____
+
+
+ Remember: The website may include eight automated/programmed observations; these do not replace
+ the four manually executed and documented required checks.</pre></section>
+<section class="page" id="p13"><div class="phead"><span>PAGE 13 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Concept map and scientific connections</h2><pre>12 Concept map and three scientific connections
+ (A1)
+ The website must open four topics and let you return to the map. Check each topic opens a real
+ explanation, equation, input link, manual-work link, course source, and current case result.
+
+
+
+                                                    Editable Case D inputs
+
+
+
+
+         Oil inventory                      Mobility                         Injection                   Capillary
+          &amp; recovery                        &amp; flow                           pressure                    trapping
+
+
+
+
+                                                   Compare, interpret, decide
+
+
+
+
+ Three scientifically labelled links to record
+
+   Connection label                                      Numerical/course evidence
+
+   Mobility ↔ pressure: raising μinj lowers M but        Case D: μ=6: M=0.8125, Δp=2.7273 MPa; μ=8: M=0.6094,
+   raises Δp at fixed rate                               Δp=3.6364 MPa. Mobility Ratio slide 19.
+
+   Sweep ↔ recovery: contacted volume                    Case D Ev=0.62 gives E=39.857%; Ev=1 gives E=64.286%, under
+   determines recovered oil when ED is fixed             unchanged Soi/Sor. Macroscopic Displacement p. 11.
+
+   Capillary trapping ↔ remaining oil: IFT ratio         fσ=0.10 gives pc ratio 0.10; original oil inventory remains
+   alone does not tell us new Sor or Ev                  unchanged in this teaching model. Miscible Displacement p. 4.
+
+
+ In the learning record, document for each: (i) which two topics are connected, (ii) your own wording of
+ the scientific link, (iii) a PDF page, and (iv) a Case D result or physical argument.</pre></section>
+<section class="page" id="p14"><div class="phead"><span>PAGE 14 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Four course references</h2><pre>13 Four course references (A2) — how to write them
+ The brief requires correct file name and PDF viewer page, a concise explanation in your own
+ words, and a specific application to Case D. These are suggested anchor pages from the uploaded
+ actual lecture filenames; open the PDFs and verify the statements at the cited viewer pages.
+
+   Lecture file and PDF viewer page                  Concept to explain                  Case D application
+
+   Macroscopic_Displacement_Efficiency_V5.pdf        Sweep Ev vs displacement ED vs      Use Ev=0.62 and Sor=0.25 to
+   pages 5, 6, 10, 11                                overall E; volume balance;          account for 70,000 reservoir m³
+                                                     bypassed and contacted residual     initial oil.
+                                                     oil.
+
+   4- Concept of Mobility Ratio_V03.pdf pages 4,     Phase mobility; two-state           Compute M at water and μ=6;
+   6, 8–10, 19                                       endpoint M; same-state local        explain why local fw differs.
+                                                     fractional flow;
+                                                     pressure/viscosity trade-off.
+
+   3- Displacement in Linear Systems_V8.pdf          Local fractional flow from phase    Use krw*=0.10 and kro*=0.30 at
+   page 16 (also viscosity discussions)              mobilities and assumptions for      Sw*=0.50, not the endpoints.
+                                                     the flow split.
+
+   7- Miscible Displacement Processes_V4.pdf         pc = 2σcosθ/r; lower IFT lowers a   At fσ=0.10, ratio is 0.10; no
+   page 4 (p. 3 for trapped oil)                     pore-throat capillary pressure      numerical ΔSor can be inferred.
+                                                     scale.
+
+
+
+ Your own source explanation format (repeat four times)
+ “In [exact PDF filename], viewer page [x], the slide explains [one physical idea]. In my Case
+ D calculation I used it when [equation/assumption], which gave [observed result]. This is
+ limited because [assumption].”
+
+ Avoid writing only “the formula is in the slide”; the rubric specifically requires your understanding and
+ application. Also avoid referencing the brief as one of the four course sources when the lecture files are
+ available.</pre></section>
+<section class="page" id="p15"><div class="phead"><span>PAGE 15 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Three engineering claims</h2><pre>14 Correct the three required engineering claims
+ (D3)
+ Claim 1: “If M=0.8, local fw=0.8 and recovery is 80%.”
+ Correction: These are three different measures. Endpoint M compares mobilities at different sides of
+ the front; local fw measures a phase split at the same saturation; E=Ev×ED measures overall oil
+ produced relative to initial oil. For Case D at μinj=6: M=0.8125, fw=0.419355, E=39.857%. One does not
+ determine the others.
+
+ Claim 2: “At fixed rate, doubling μinj halves Δp.”
+ Correction: In the supplied constant-rate segment model, Δp scales directly with μinj, not inversely.
+ Doubling from 6 to 12 cP raises Δp from 2.72727 to 5.45455 MPa (2×), while M falls from 0.8125 to
+ 0.40625 (half). This may violate the 4-MPa constraint.
+
+ Claim 3: “Polymer automatically reduces Sor 30%, giving 30 percentage
+ points extra recovery.”
+ Correction: The viscosity screening fixes Sor=0.25 and Ev=0.62. Increasing μinj improves a mobility
+ ratio, but does not automatically quantify a new Sor, Ev or E. The case has no residual-oil response
+ model, laboratory coreflood or field-scale sweep measurement to support 30 additional recovery
+ percentage points.
+
+ What to cite
+ Support claim 1 with Mobility Ratio PDF pp. 6–8 and Macroscopic Displacement PDF pp. 5, 11. Support
+ claim 2 with the Student Brief p. 4 pressure scaling and Mobility Ratio PDF p. 19. Support claim 3 with the
+ Student Brief p. 3 fixed-state assumptions and Macroscopic Displacement PDF pp. 5–11.
+
+ Write these corrections in your own words, with one equation or number per claim.</pre></section>
+<section class="page" id="p16"><div class="phead"><span>PAGE 16 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Learning record</h2><pre>15 Complete the learning record (E1 and E2)
+ Part A — predictions, course references and scientific links
+ • Include your actual earlier predictions for viscosity, permeability, and contact fraction. If you did not
+ record them in advance, say so rather than inventing timing.
+
+ • Provide four course references with PDF viewer page, scientific explanation and Case D use.
+
+ • Provide three labelled links across the concept map with supporting calculations/reading.
+
+ Part B — independent numerical evidence
+ • Enter six manual-to-tool comparisons with units, differences, screenshot/location and manual PDF
+ page.
+
+ • Log the four explicitly required tests with expected versus observed results, not just a “pass” badge.
+
+ • For the own scenario, enter your new input, a prediction BEFORE running, and two numerical
+ outputs that actually change, each checked by hand.
+
+ Part C — two honest learning reflections
+ Each reflection must identify earlier idea → test or reading → actual result → interpretation. Two
+ suggested tests to consider (do not claim these happened unless you perform them):
+
+ Reflection idea 1: Compare μ=6 and 12 at fixed rate. Did pressure rise or fall? What result confirms the
+ rule?
+
+ Reflection idea 2: Before changing q in your own scenario, predict whether M, Δp and μmax change.
+ Record exactly what happened and why.
+
+ Part D — explain the implementation
+ Open the GitHub source. Describe where editable inputs are read, which calculation block applies the
+ pressure equation or M, how result updates are triggered, and how you checked that changing an input
+ updates a plot and table. Write from your actual inspection; the website source includes index.html,
+ site-upgrade.js and site-upgrade.css.
+
+ Part E — assistance note
+ Briefly state that ChatGPT assisted in creating/debugging code and preparing explanations, then list
+ what you personally recalculated and tested. Do not invent unperformed actions.</pre></section>
+<section class="page" id="p17"><div class="phead"><span>PAGE 17 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Website screenshots</h2><pre>16 Website walkthrough + screenshot checklist
+ Website: https://fypgroupe1-dotcom.github.io/eor-case-d/
+
+   Tab                              What you should inspect / save
+
+   1. Overview &amp; map                Four clickable boxes; three scientific link statements; back-to-map and related concept
+                                    shortcuts; screenshot of the map.
+
+   2. Calculator                    Six editable inputs (μo, k, q, μinj, Ev, fσ); six-trial screening; continuous interval; M, fw,
+                                    Δp, margin; M-vs-μ and Δp-vs-μ charts with limit lines. Export/capture both plots.
+
+   3. What-if studies               Baseline, μo +50%, k −50%, IFT×0.10, your independent scenario and qmax. Save
+                                    settings and outputs of EACH study.
+
+   4. Manual &amp; checks               Six comparison rows and PDF page locations, actual 4 tests, two learning reflections,
+                                    course sources, links, final learning-record export.
+
+
+
+ Suggested screenshot filenames (only after you capture them yourself)
+
+   Screenshot                                 Necessary visible content
+
+   01_Concept_Map.png                         Four topic links and at least three labelled scientific relationships.
+
+   02_Baseline_Inputs.png                     Case D μo=13, k=110, q=100, Ev=.62, chosen μinj=6.
+
+   03_Mobility_Plot.png                       M versus viscosity, M=1 constraint, selected 6 cP.
+
+   04_Pressure_Plot.png                       Δp versus viscosity, 4 MPa line, selected 6 cP.
+
+   05_Oil_Sensitivity.png                     μo=19.5, result showing 8 cP selection.
+
+   06_Low_k_Sensitivity.png                   k=55, empty interval and qmax.
+
+   07_IFT_And_Own.png                         fσ=.10 ratio plus your genuinely tested scenario.
+
+   08_Verification.png                        Four actual checks, including invalid-input warnings.
+
+
+ For the final ZIP, keep all files referenced by the static website: index.html, site-upgrade.js,
+ site-upgrade.css, references.html and resources/. Test after extracting into a fresh directory, as the brief
+ requires.</pre></section>
+<section class="page" id="p18"><div class="phead"><span>PAGE 18 / 19</span><a href="#top">Back to contents ↑</a></div><h2>One-page engineering summary</h2><pre>17 One-page engineering summary (separate PDF)
+ This is a writing plan, not a completed personal summary. Use your actually checked calculations
+ and observations. One page maximum.
+
+   Section                               What to include
+
+   Header / assigned case                PNGE5212, Case D, student ID, date, tool URL.
+
+   Engineering question                  Which oil remains? Which viscosity satisfies M≤1 and Δp≤4 MPa?
+
+   Baseline evidence                     μo=13 cP, k=110 mD, Ev=0.62, q=100; continuous μ=4.875–8.800; lowest
+                                         feasible tested =6 cP; M=.8125; Δp=2.7273 MPa; margin=1.2727 MPa.
+
+   Oil inventory                         70,000 initial; 27,900 produced; 15,500 residual contacted; 26,600 bypassed
+                                         (reservoir m³); E=39.857%.
+
+   Sensitivity comparison                Oil μo +50% selects 8 cP; at k=55 no viscosity feasible at q=100; continuous
+                                         qmax≈90.2564 m³/day with zero margin; IFT×0.10 gives pc ratio .10.
+
+   Decision and two limitations          Choose 6 cP for this screening model, contingent on field data. Limitations: model
+                                         is a simplified aqueous-filled segment; there is no prediction of new Ev/Sor/field
+                                         incremental recovery. Add field injectivity, rock/fluid, mobility and capillary data.
+
+   Your own scenario / validation        One sentence on the scenario you actually ran and checked. Mention four checks
+                                         and any discrepancy.
+
+   Sources and assistance                One compact source line and an honest AI assistance/verification note.
+
+
+
+ Suggested two meaningful limitations
+ • Pressure relation applies to a specified already aqueous-filled segment, not whole-reservoir
+ pressure, bottom-hole pressure, fracture pressure or injectivity behavior of complex real rock.
+
+ • Because Ev, Sor, wettability/relative permeability behavior and chemical transport are fixed or
+ unspecified, the calculator cannot predict incremental oil production or an EOR recovery forecast.
+
+ Further data that would support a field decision
+ Water/polymer rheology and salinity compatibility, coreflood relative permeability and Sor response,
+ injectivity / fracture-pressure constraints, reservoir heterogeneity and sweep measurement, and
+ capillary/IFT tests. These are needed data, not results supplied by the case.</pre></section>
+<section class="page" id="p19"><div class="phead"><span>PAGE 19 / 19</span><a href="#top">Back to contents ↑</a></div><h2>Final submission checklist</h2><pre>18 Final packaging and 20-point rubric checklist
+ Submission ZIP structure (example)
+ ID_EOR_Bonus_Project.zip
+
+   Website/ (index.html, site-upgrade.js, site-upgrade.css, references.html, resources/)
+
+   Case_D_Manual_Calculations.pdf [YOUR scan of handwriting]
+
+   Case_D_Learning_Record.pdf [YOUR actual observations and explanations]
+
+   Case_D_Engineering_Summary.pdf [one page, YOUR checked results]
+
+   Outputs/ (Case_D_Scenarios.csv, plots, screenshots)
+
+   README.txt (site URL, how to run locally, where editable code lives)
+
+ Rubric trace table — tick only when you have evidence
+
+   Section                        What must be demonstrably done
+
+   A1–A4 (1.00)                   Clickable map + 3 scientific links; 4 PDF-page sources; endpoint/local distinctions;
+                                  Ev/ED/E and remaining-oil distinctions.
+
+   B1–B5 (1.25)                   Handwritten inventory+closure, 6×M, 6×Δp, bounds, fw, IFT, two sensitivities, qmax
+                                  checks, own scenario.
+
+   C1–C5 (1.25)                   Editable tool, four current-input modules, continuous vs list handling, six comparisons and
+                                  four tests, reproducible graphs &amp; saved outputs.
+
+   D1–D4 (1.00)                   Selected viscosity and limits; sensitivities/qmax interpretation; three corrected claims; 2
+                                  engineering limits and data needs.
+
+   E1–E2 (0.50)                   Predictions, two genuine evidence-led reflections, own scenario, one-page summary,
+                                  source-code explanation, assistance note.
+
+
+
+ Last checks before you submit
+ • Every numerical value is tied to the same case and units; restore Case D baseline after testing.
+
+ • Handwritten pages have visible steps, substitutions, units, and a page number; the website learning
+ record names those pages.
+
+ • The six manual comparisons show your actual values beside the website values; the four required tests
+ contain expected AND observed values.
+
+ • The one-page summary has no unsupported claim that viscosity alone lowers Sor or raises Ev.
+
+ • Fresh-extract the ZIP and confirm index.html, assets and links work; verify the public GitHub Pages URL
+ is accessible.
+
+ The submission must be the student’s actual work. This typed guide and any reference calculations do not replace
+ independent handwritten evidence.</pre></section></main><footer><div class="inner">Case D course materials · Online checking reference. All 19 pages available in this document.</div></footer></body></html>
