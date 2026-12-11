@@ -37,3 +37,13 @@ The student must **independently write** manual equation substitutions and units
 The published site provides a usable implementation and reference values. The complete final submission must include the required **manual calculations PDF, completed learning-record PDF, engineering-summary PDF, saved outputs, editable website source and run instructions**, in the course's required ZIP.
 
 The modeled Δp is for a specified aqueous-filled injection segment, **not** the whole reservoir, bottom-hole pressure or fracture limit. IFT multiplier changes only the capillary-pressure scale ratio; it does not by itself determine new S_or, E_v or incremental recovery.
+
+## Course slide links and manual evidence
+
+The four concept views now contain **exact PDF viewer-page links**. Each points to `slide-reference.html?course=...&page=...`, which names the verified course PDF and cited page. Because this public GitHub repository does not host the university lecture PDFs, the reader selects their authorized local PDF to open the cited page. This file stays in their own browser; nothing is uploaded.
+
+Under each concept, expand **Show calculation steps and numerical substitutions** to see live input-dependent workings for oil inventory, endpoint M, local fractional flow, pressure feasibility, and capillary scale. The sensitivity tab also shows independent Case D examples for high oil viscosity, low permeability, qmax, and the student's own 125 m³/day scenario.
+
+These computed examples are references, **not evidence of independently handwritten calculations**. The final private submission should include the original handwritten workbook with pages 2–10 as applicable. Under **Manual & checks**, a user can select that PDF locally to navigate its pages, without posting it publicly.
+
+Related files: `manual-slides.js`, `manual-slides.css`, `slide-reference.html`, and `references.html`.
