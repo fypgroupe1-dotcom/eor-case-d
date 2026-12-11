@@ -11,7 +11,7 @@ Open the live URL above, or download the repository files together and open `ind
 1. **Overview & map**: clickable four-topic flow from inputs to decision, three labelled scientific relationships, live results, and back-to-map navigation.
 2. **Calculator**: oil viscosity, permeability, injection rate, selected injectant viscosity, contacted fraction and IFT multiplier; two live graphs and the six-trial feasibility table.
 3. **What-if studies**: baseline, +50% oil viscosity, −50% k, IFT multiplier 0.10, maximum low-k rate and one independently selected scenario.
-4. **Manual & checks**: student-handwritten comparison locations, own-word course applications, six numerical manual comparisons, eight programmed checks and learning-record text export.
+4. **Manual & checks**: original scanned manual page links, six read-only verified manual-to-tool comparisons, and eight programmed checks. The completed learning record and one-page summary are separate submitted PDFs.
 
 ## Case D baseline
 - Oil viscosity μo = **13 cP**, permeability **110 mD**, contacted fraction **0.62**, injection rate **100 reservoir m³/day**.
@@ -25,7 +25,7 @@ These are **teaching-model screening results**, not field recovery forecasts.
 
 ## Files and source logic
 - `index.html`: base layout, full numerical computation engine and primary views.
-- `site-upgrade.js`: clickable overview, separated concept views, equation/input/manual traceability, learning export.
+- `site-upgrade.js`: clickable overview, separated concept views, equation/input/manual traceability and checked calculations.
 - `site-upgrade.css`: responsive map and detail styles.
 - `references.html`: four course sources and direct links to publicly displayed cited slide pages.
 - `slide-reference.html` and `slides/*.svg`: nine exact original lecture-page graphics for the relevant topic references. Only the selected pages are hosted, not the complete lecture PDFs.
@@ -34,7 +34,7 @@ These are **teaching-model screening results**, not field recovery forecasts.
 - `RUBRIC_COVERAGE.md`: implementation audit, and student tasks still outstanding.
 
 ## Required personal completion before submission
-The student must **independently write** manual equation substitutions and units, perform and document true predictions/tests, fill six comparisons and four checks, explain four sources in their own words, document two learning corrections or confirmations and a self-selected scenario, and prepare the final one-page engineering summary PDF. A blank field or generated number is **not** independent evidence. Include an assistance note describing AI contributions and independently checked calculations.
+The student must **independently write** manual equation substitutions and units, perform and document true predictions/tests, include six comparisons and four checks in their separate learning record, explain four sources in their own words, document two learning corrections or confirmations and a self-selected scenario, and prepare the final one-page engineering summary PDF. A blank field or generated number is **not** independent evidence. Include an assistance note describing AI contributions and independently checked calculations.
 
 The published site provides a usable implementation and reference values. The complete final submission must include the required **manual calculations PDF, completed learning-record PDF, engineering-summary PDF, saved outputs, editable website source and run instructions**, in the course's required ZIP.
 
