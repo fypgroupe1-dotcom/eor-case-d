@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id);
 const pages={
  oilConcept:{manual:'Submitted handwritten calculations: PDF page 2.',refs:[['macro',5,'Ev, ED and recovery'],['macro',6,'Contacted-pore oil balance'],['macro',10,'Produced, residual and bypassed oil']]},
  mobilityConcept:{manual:'Submitted handwritten calculations: PDF pages 3–4.',refs:[['mobility',6,'Endpoint M: behind and ahead'],['mobility',8,'Local fw versus endpoint M'],['linear',16,'Darcy derivation of fractional flow']]},
- pressureConcept:{manual:'Submitted handwritten calculations: PDF pages 3–5.',refs:[['mobility',19,'Pressure cost of mobility control'],['brief',4,'Segment pressure scaling rule'],['brief',5,'Sensitivity and tool tests']]},
+ pressureConcept:{manual:'Submitted handwritten calculations: PDF pages 3–5.',refs:[['mobility',19,'Pressure cost of mobility control']]},
  capillaryConcept:{manual:'Submitted handwritten calculations: PDF page 4.',refs:[['miscible',3,'Oil trapped in pore throats'],['miscible',4,'IFT and capillary-pressure relation']]}
 };
 const n=(v,dec=4)=>Number.isFinite(v)?Number(v).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:dec}):'—';
