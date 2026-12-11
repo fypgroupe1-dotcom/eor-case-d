@@ -51,54 +51,18 @@ function addNavigation(){
  document.querySelectorAll('#concepts [data-anchor]:not(.topic), #screen [data-anchor]').forEach(btn=>btn.addEventListener('click',()=>openTopic(btn.dataset.anchor)));
  document.querySelectorAll('#concepts article.concept').forEach(a=>{
    a.hidden=true;const t=TOPICS[a.id];if(!t)return;
-   const note=make('div','trace-card',`<h4>Trace this calculation</h4><div class="trace-grid"><div><b>Variables & units</b><p>${t.defs}</p></div><div><b>Assumptions</b><p>${t.assume}</p></div><div><b>My manual-work location</b><p>${t.manual}</p><label class="manual-location">Page or appendix ID <input type="text" id="loc_${a.id}" placeholder="Complete after handwriting your work" aria-label="Manual calculation location for ${t.label}"></label></div><div><b>Course source and application</b><p>${t.source}</p><p>This topic supplies the equation for the live results above, under the stated Case D assumptions.</p></div></div><div class="detail-shortcuts"><button class="minor" data-related="screen" type="button">Open live calculator</button><button class="minor" data-related="evidence" type="button">Compare with my manual work</button></div>`);
+   const note=make('div','trace-card',`<h4>Trace this calculation</h4><div class="trace-grid"><div><b>Variables & units</b><p>${t.defs}</p></div><div><b>Assumptions</b><p>${t.assume}</p></div><div><b>My manual-work location</b><p>${t.manual}</p></div><div><b>Course source and application</b><p>${t.source}</p><p>This topic supplies the equation for the live results above, under the stated Case D assumptions.</p></div></div><div class="detail-shortcuts"><button class="minor" data-related="screen" type="button">Open live calculator</button><button class="minor" data-related="evidence" type="button">Compare with my manual work</button></div>`);
    const heading=a.querySelector('h3');heading.after(note);
    note.querySelectorAll('[data-related]').forEach(b=>b.addEventListener('click',()=>{showTab(b.dataset.related,b.dataset.related==='evidence'?'manualGuide':undefined);}));
-   const local=$('loc_'+a.id);try{local.value=localStorage.getItem('eor-location-'+a.id)||'';}catch(e){}
-   local.addEventListener('input',()=>{try{localStorage.setItem('eor-location-'+a.id,local.value);}catch(e){}});
-   const ownSource=make('label','source-application','My explanation and application of this reference (write in my own words)<textarea id="src_'+a.id+'" rows="3" placeholder="What does this page explain? Which specific Case D calculation or assumption uses it?"></textarea>');
-   note.append(ownSource);
-   const ownText=ownSource.querySelector('textarea');try{ownText.value=localStorage.getItem('eor-source-'+a.id)||'';}catch(e){}
-   ownText.addEventListener('input',()=>{try{localStorage.setItem('eor-source-'+a.id,ownText.value);}catch(e){}});
 
  });
 }
 function addManualGuide(){
- const evidence=$('evidence');const guide=make('div','manual-guide');guide.id='manualGuide';guide.innerHTML='<h3>Manual work · where each module is verified</h3><p>The website calculates results, but the rubric requires independently worked equations, substitutions, units and the page location in your submitted manual PDF.</p><div class="trace-grid">'+Object.values(TOPICS).map((t,i)=>`<div><b>${i+1}. ${t.label}</b><p>${t.manual}</p><button type="button" class="minor" data-topic-shortcut="${Object.keys(TOPICS)[i]}">Open calculation →</button></div>`).join('')+'</div><p class="hint">Also complete both independent sensitivity bounds, pressure at both rate-ceiling limits, an additional viscosity if needed, and your own-scenario manual comparisons.</p>';
- const comps=evidence.querySelector('#manualRows')?.closest('.table-scroll'); if(comps)comps.before(guide);
- guide.querySelectorAll('[data-topic-shortcut]').forEach(b=>b.addEventListener('click',()=>openTopic(b.dataset.topicShortcut)));
- const refs=evidence.querySelector('.resource-grid');if(refs){const note=make('p','hint','Course references now open <a href="references.html#quick-slide-links">publicly displayed cited slide pages</a>. Keep your handwritten calculations in the separate submitted PDF; do not post personal information to the public website.');refs.before(note);}
- const cols=evidence.querySelector('#manualRows')?.closest('table')?.querySelector('thead tr');if(cols){let th=document.createElement('th');th.textContent='Manual PDF page';cols.append(th);}
- const oldDraw=window.drawManualRows;
- // Add appendices-location inputs after each of the existing six calculated rows.
- function manualLocations(){document.querySelectorAll('#manualRows tr').forEach((tr,i)=>{if(tr.querySelector('[data-manual-page]'))return;let td=document.createElement('td');td.innerHTML=`<input class="page-entry" data-manual-page="${i}" placeholder="e.g. p. ${i+1}" aria-label="Manual PDF page for comparison ${i+1}">`;tr.append(td);let inp=td.querySelector('input');try{inp.value=localStorage.getItem('eor-compare-page-'+i)||'';}catch(e){}inp.addEventListener('input',()=>{try{localStorage.setItem('eor-compare-page-'+i,inp.value);}catch(e){}});});}
- manualLocations();
- if(typeof oldDraw==='function'){
-   // Existing routine is only called at initial load, so no monkey-patching needed.
- }
- const record=evidence.querySelector('.learning-grid');if(record){const label=document.createElement('label');label.innerHTML='Scientific links and supporting evidence<textarea id="linksEvidence" placeholder="Record A, B, C: relationship, linked topics, source PDF page, and what your Case D calculation shows."></textarea>';record.append(label);try{label.querySelector('textarea').value=localStorage.getItem('eor-links-evidence')||'';}catch(e){}label.querySelector('textarea').addEventListener('input',e=>{try{localStorage.setItem('eor-links-evidence',e.target.value);}catch(e){}});}
- const finish=make('div','submission-checklist');finish.innerHTML='<h3>Final submission checklist (per student brief, PDF page 7)</h3><ul><li>Editable website source / run instructions and saved scenario plots.</li><li>Legible independent manual calculations PDF, with case inputs, substitutions, units and appendix locations.</li><li>Learning record PDF: initial predictions, 4 sources, 3 scientific links, 6 manual comparisons, 4 checks, two reflections and own scenario.</li><li>One-page engineering summary PDF: baseline recommendation, sensitivity findings, two limitations and additional field data.</li><li>Submit the complete ZIP under the required course channel; never assume online notes substitute for the personal documents.</li></ul>';
- evidence.append(finish);
- const downloadBtn=$('downloadNotes');downloadBtn.addEventListener('click',()=>{ /* Main app produces its own record. The added link/page fields remain stored in this browser. */ });
-}
-function installLearningExport(){
- const button=$('downloadNotes');if(!button)return;
- const fresh=button.cloneNode(true);fresh.textContent='Download complete learning record (TXT)';button.replaceWith(fresh);
- fresh.addEventListener('click',()=>{
-  let txt='PNGE5212 EOR CASE D — STUDENT LEARNING RECORD\nComplete this with YOUR actual work; do not claim unperformed steps.\n\n';
-  txt+='ASSIGNED CASE: D (ID ending 3)\n';
-  txt+='\nINITIAL PREDICTIONS AND LEARNING\n';
-  NOTE_IDS.forEach(id=>{const el=$(id);txt+='\n'+id.toUpperCase()+'\n'+(el?.value?.trim()||'[STUDENT MUST COMPLETE]')+'\n';});
-  txt+='\nTHREE SCIENTIFIC LINKS & EVIDENCE\n'+($('linksEvidence')?.value?.trim()||'[STUDENT MUST COMPLETE]')+'\n';
-  txt+='\nFOUR COURSE REFERENCES & OWN EXPLANATIONS\n';
-  Object.entries(TOPICS).forEach(([id,t],j)=>{txt+='\n'+(j+1)+'. '+t.label+'\nSource: '+t.source+'\nApplication: '+($('src_'+id)?.value?.trim()||'[STUDENT MUST COMPLETE IN OWN WORDS]')+'\nManual PDF location: '+($('loc_'+id)?.value?.trim()||'[STUDENT TO ENTER]')+'\n';});
-  txt+='\nSIX INDEPENDENT MANUAL COMPARISONS (tool values are reference only)\n';
-  COMPARISONS.forEach(([label,fun,unit],i)=>{const own=manualCache[i]??'';const loc=document.querySelector('[data-manual-page="'+i+'"]')?.value||'';const diff=own!==''?fmt(fun()-Number(own),8):'[TO BE COMPLETED]';txt+=(i+1)+'. '+label+'\nTool: '+fmt(fun(),8)+' '+unit+'\nManual: '+(own||'[STUDENT TO COMPLETE]')+' '+unit+'\nTool minus manual: '+diff+'\nHandwritten location: '+(loc||'[STUDENT TO ENTER]')+'\n';});
-  txt+='\nFOUR TOOL CHECKS: reference pressure, Ev=1, doubled viscosity, invalid k=0 and Ev>1\n';
-  const checks=$('checks');txt+=checks&&checks.textContent.includes('matched expectations')?checks.textContent.slice(0,1700):'[Run checks and record the observed/expected outcomes; independently review their meaning.]';
-  txt+='\n\nASSISTANCE RECORD\nState the coding assistance you used and exactly what you independently calculated, tested, and checked.\n';
-  download('Case_D_Complete_Learning_Record.txt',txt);
- });
+ const evidence=$('evidence'),comparison=evidence.querySelector('#manualRows')?.closest('.table-scroll');
+ const guide=make('div','manual-guide');
+ guide.id='manualGuide';
+ guide.innerHTML='<h3>Handwritten evidence, linked to the calculations</h3><p>The original scanned Case D pages are linked below and inside the four topics. Complete reflection, predictions and summary are already provided in the separate submission PDFs.</p>';
+ if(comparison)comparison.before(guide);else evidence.append(guide);
 }
 function updateMap(){
  const o=$('mapQuick');if(!o)return;
@@ -117,7 +81,7 @@ function reorder(){
  document.querySelectorAll('a[href^="resources/"]').forEach(a=>{if(a.getAttribute('href').toLowerCase().endsWith('.csv'))return;const file=a.getAttribute('href').replace('resources/','').split('#')[0];const slug=file.toLowerCase().replace(/\.pdf$/,'').replace(/[^a-z0-9]+/g,'-');a.href='references.html#'+slug;a.removeAttribute('download');});
 }
 function setup(){
- try{addNavigation();addCharts();addManualGuide();installLearningExport();reorder();backMap();showTab('concepts');updateMap();
+ try{addNavigation();addCharts();addManualGuide();reorder();backMap();showTab('concepts');updateMap();
    document.querySelectorAll('#screen input').forEach(x=>x.addEventListener('input',updateMap));
    $('reset')?.addEventListener('click',updateMap);
    $('useBest')?.addEventListener('click',updateMap);
