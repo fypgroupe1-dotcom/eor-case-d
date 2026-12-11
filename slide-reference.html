@@ -1,97 +1,50 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Lecture slide reference · EOR Case D</title>
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EOR lecture slide · Case D</title>
 <style>
-:root{--navy:#173c5b;--blue:#215f94;--line:#dbe5ee;--bg:#f6f9fc;--muted:#5c7488}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#1d3346;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
-header{background:linear-gradient(110deg,#173e60,#26769b);color:white;padding:27px 22px}header div,main{max-width:980px;margin:auto}
-h1{font-size:clamp(23px,4vw,34px);margin:3px 0 4px}header p{color:#ddecf5;margin:0}
-main{padding:20px 18px 65px}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.nav a,.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border:0;text-decoration:none;border-radius:8px;padding:10px 14px;font:700 13px system-ui,Arial;cursor:pointer}.nav a.secondary{background:#e5eef6;color:#20547c}
-.card{border:1px solid var(--line);border-radius:13px;background:#fff;padding:22px;margin-bottom:17px;box-shadow:0 5px 20px #1a456909}
-.pill{display:inline-block;border:1px solid #caddeb;background:#f2f7fb;border-radius:8px;padding:4px 9px;font:700 12px system-ui,Arial;color:#245677}
-.meta{color:var(--muted);font-size:13px;margin-top:7px}
-h2{margin:11px 0 8px;font-size:23px}h3{margin:0 0 9px}
-.note{background:#eef6fc;border-left:3px solid #438cba;padding:12px 15px;border-radius:7px;color:#244864;font-size:13px;margin:12px 0}
-.rows{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.rows a{padding:11px 12px;border:1px solid #d9e5ef;background:#f8fbfd;border-radius:8px;text-decoration:none;color:#225d91;font-size:13px;font-weight:650}
-.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:15px 0}
-input[type=file]{max-width:100%;font:inherit}
-#viewer{width:100%;min-height:500px;border:1px solid var(--line);border-radius:8px;background:#edf2f6}
-#viewer[hidden],#openPdf[hidden]{display:none}
-#status{color:#486980;font-size:13px}
-footer{max-width:980px;margin:20px auto;padding:0 18px;color:var(--muted);font-size:12px}
-@media(max-width:620px){.rows{grid-template-columns:1fr}.card{padding:15px}#viewer{min-height:380px}}
-</style>
-</head>
+*{box-sizing:border-box}body{margin:0;background:#f6f9fc;color:#1d3346;font:15px/1.6 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(110deg,#173e60,#26769b);color:#fff;padding:25px 20px}header>div,main{max-width:1040px;margin:auto}h1{font-size:clamp(22px,4vw,32px);margin:3px 0 0}header p{margin:0;color:#ddecf5}
+main{padding:20px 17px 65px}.nav{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}.nav a,.action{display:inline-flex;align-items:center;background:#215f94;color:#fff;text-decoration:none;border:0;border-radius:8px;padding:10px 14px;font-weight:750;font-size:13px}.nav a.secondary{background:#e5eef6;color:#20547c}
+.card{border:1px solid #dbe5ee;border-radius:12px;background:#fff;padding:20px 23px;margin-bottom:18px;box-shadow:0 5px 20px #1a45690b}
+.kicker{font-size:12px;font-weight:800;color:#386e94;text-transform:uppercase;letter-spacing:.6px}h2{font-size:24px;margin:6px 0}h3{font-size:17px;margin:0 0 10px}.meta{color:#5c7488;font-size:13px}.note{background:#edf6fc;border-left:3px solid #438cba;padding:11px 13px;border-radius:6px;font-size:13px}
+.slide-frame{background:#e9eef4;border:1px solid #dbe5ee;border-radius:10px;overflow:hidden;padding:12px}
+.slide-frame img{display:block;width:100%;height:auto;background:white;box-shadow:0 4px 12px #15395416}
+.related{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.related a{text-decoration:none;font-weight:700;color:#245a84;background:#f1f7fb;border:1px solid #d9e4eb;border-radius:7px;padding:10px;font-size:13px}
+.related a[aria-current="page"]{border-color:#2774a6;background:#e0eff9}footer{font-size:12px;color:#657b8c;max-width:1040px;margin:20px auto;padding:0 18px}
+@media(max-width:640px){.card{padding:13px}.related{grid-template-columns:1fr}.slide-frame{padding:5px}}
+</style></head>
 <body>
-<header><div><small>PNGE5212 · Reference navigator</small><h1>Open the exact lecture slide</h1><p>Slide title, PDF viewer page, and the connection to the Case D calculation.</p></div></header>
-<main>
-<div class="nav"><a href="index.html">← Case D calculator</a><a class="secondary" href="references.html">Reference index</a></div>
-<div class="card">
-<span class="pill" id="pageBadge">PDF page</span><h2 id="title">Lecture slide</h2><p id="topic"></p>
-<p class="meta"><strong>Course PDF:</strong> <span id="filename"></span></p>
-<div class="note" id="why"></div>
-<p class="meta">These page numbers refer to the PDF viewer page count, not a printed slide label.</p>
-</div>
-<div class="card">
-<h3>Open the original slide privately</h3>
-<p>Choose the matching PDF from your computer or phone. It stays <strong>on your device</strong>: the browser opens the selected file locally, and the website does not upload or store it.</p>
-<div class="controls"><input type="file" id="pdfFile" accept=".pdf,application/pdf" aria-label="Choose matching course lecture PDF"><a class="btn" id="openPdf" hidden target="_blank" rel="noopener">Open PDF at this page ↗</a></div>
-<p id="status">Select the matching lecture PDF to display the exact page below.</p>
-<iframe id="viewer" title="Your local PDF opened at the cited page" hidden></iframe>
-<p class="meta">Some mobile PDF viewers do not honor the page shortcut; if that happens, use the stated PDF page number manually.</p>
-</div>
-<div class="card"><h3>Related pages from the same lecture</h3><div class="rows" id="related"></div></div>
-</main>
-<footer>Lecture PDFs are not hosted on this public GitHub site. The summary is a navigation aid; your original course PDF remains the authoritative source.</footer>
+<header><div><small>PNGE5212 · Course lecture references</small><h1>Lecture slide</h1><p>Original course page, displayed directly on the project website.</p></div></header>
+<main><div class="nav"><a href="index.html">← EOR calculator</a><a class="secondary" href="references.html">All references</a></div>
+<section class="card"><span class="kicker" id="badge">PDF page</span><h2 id="title">Lecture reference</h2><p class="meta" id="file"></p><p class="note" id="why"></p></section>
+<section class="card"><h3>Slide</h3><div class="slide-frame"><img id="slideImage" alt="Original cited course lecture slide" loading="eager"></div><p class="meta"><a class="action" id="openSlide" target="_blank" rel="noopener">Open slide in full size</a> &nbsp; This is the cited page only, not the full lecture PDF.</p></section>
+<section class="card"><h3>Other relevant pages in this lecture</h3><div class="related" id="related"></div></section>
+</main><footer>These selected course-slide images are publicly accessible on this GitHub Pages website. Confirm that course material may be redistributed publicly.</footer>
 <script>
-const LIB={
- macro:{file:'Macroscopic_Displacement_Efficiency_V5.pdf', pages:{
- 5:['Contact, displacement and recovery','Ev measures pore volume contacted; ED measures fraction displaced within contact; E = Ev × ED.'],
- 6:['Oil balance for contacted and uncontacted regions','Oil produced in contacted pores = Vp × Ev × (Soi − Sor).'],
- 10:['Oil inventory closure and remaining oil','Produced oil plus contacted residual plus bypassed oil equals initial oil, each at reservoir conditions.']
+const CONTENT={
+ macro:{name:'Macroscopic_Displacement_Efficiency_V5.pdf',pages:{
+ 5:['Contact, displacement and recovery','Distinguish volumetric contact Ev, microscopic displacement ED and overall E = Ev × ED.'],
+ 6:['Contacted-pore oil balance','Produced oil in contacted pores is Vp × Ev × (Soi − Sor).'],
+ 10:['Inventory closure and remaining oil','Produced, contacted residual and bypassed oil must sum to the initial oil volume.']
  }},
- mobility:{file:'4- Concept of Mobility Ratio_V03.pdf',pages:{
- 6:['Endpoint mobility compares two states','Injected fluid mobility behind the front is divided by oil mobility ahead. It is a dimensionless displacement contrast.'],
- 8:['Mobility ratio versus local fractional flow','Local fw uses both phases at the same saturation; endpoint M uses different states across the front.'],
- 19:['Pressure cost of mobility control','Increasing injected-fluid viscosity can reduce unfavorable M yet require more pressure at fixed injection rate.']
+ mobility:{name:'4- Concept of Mobility Ratio_V03.pdf',pages:{
+ 6:['Endpoint mobility ratio','M compares the injected-fluid mobility behind the front to oil mobility ahead of it.'],
+ 8:['Mobility ratio versus local fractional flow','Local fw uses both phases at the same saturation; M compares different front states.'],
+ 19:['Pressure cost of mobility control','Higher injectant viscosity can improve the endpoint M but increase pressure at fixed injection rate.']
  }},
- linear:{file:'3- Displacement in Linear Systems_V8.pdf',pages:{
- 16:['Fractional flow from Darcy’s laws','fw = (krw/μw) / [(krw/μw)+(kro/μo)], using same-saturation phase mobilities.']
+ linear:{name:'3- Displacement in Linear Systems_V8.pdf',pages:{
+ 16:['Fractional flow from two Darcy laws','fw is the local ratio of water mobility to the sum of water and oil mobilities.']
  }},
- miscible:{file:'7- Miscible Displacement Processes_V4.pdf',pages:{
- 3:['Why contacted rock can retain oil','Oil may remain trapped as isolated ganglia in narrow pore throats. Contact does not guarantee mobilization.'],
- 4:['Interfacial tension and capillary pressure','pc = 2σ cosθ/r. At fixed radius and contact angle, the pressure scale follows the IFT multiplier.']
- }},
- brief:{file:'EOR_Bonus_Project_Student_Brief(1).pdf',pages:{
- 3:['Assigned case D and fixed teaching parameters','Case D uses μo = 13 cP, k = 110 mD, Ev = 0.62; fixed pore-volume, saturations and trial values are stated.'],
- 4:['Four required modules and pressure calibration','The project specifies the injection-segment Darcy scaling and the four calculation modules.'],
- 5:['Sensitivity studies and required manual tests','The project defines independent sensitivity cases, rate ceiling, manual comparisons and verification checks.']
+ miscible:{name:'7- Miscible Displacement Processes_V4.pdf',pages:{
+ 3:['Oil trapped in pore throats','Contacted rock may retain isolated oil ganglia because of capillary trapping.'],
+ 4:['IFT and capillary pressure','At constant contact angle and pore-throat radius, pc follows the interfacial tension scale.']
  }}
 };
-const params=new URLSearchParams(location.search);
-let course=params.get('course')||'mobility',p=Number(params.get('page'))||6;
-if(!Object.hasOwn(LIB,course))course='mobility';
-const data=LIB[course],pages=Object.keys(data.pages).map(Number);
-if(!data.pages[p])p=pages[0];
-const $=id=>document.getElementById(id);
-$('title').textContent=data.pages[p][0];
-$('pageBadge').textContent='PDF viewer page '+p;
-$('filename').textContent=data.file;
-$('topic').textContent='Course reference · '+course.charAt(0).toUpperCase()+course.slice(1);
-$('why').textContent='Why this slide matters: '+data.pages[p][1];
-document.title='PDF page '+p+' · '+data.file;
-$('related').innerHTML=pages.map(n=>'<a href="slide-reference.html?course='+encodeURIComponent(course)+'&page='+n+'">Page '+n+' — '+data.pages[n][0]+'</a>').join('');
-let objectURL;
-$('pdfFile').addEventListener('change',()=>{
- const file=$('pdfFile').files?.[0];if(!file)return;
- if(!file.name.toLowerCase().endsWith('.pdf')){$('status').textContent='Please select a PDF file.';return;}
- if(objectURL)URL.revokeObjectURL(objectURL);objectURL=URL.createObjectURL(file);
- let u=objectURL+'#page='+p+'&view=FitH';
- $('viewer').src=u;$('viewer').hidden=false;$('openPdf').href=u;$('openPdf').hidden=false;
- $('status').textContent=(file.name===data.file?'Matching PDF selected. ':'PDF selected. Check that it is the lecture named above. ')+'Showing page '+p+'; no file was uploaded.';
-});
-window.addEventListener('pagehide',()=>{if(objectURL)URL.revokeObjectURL(objectURL)});
-</script>
-</body></html>
+const p=new URLSearchParams(window.location.search),c=p.get('course')||'mobility',key=Object.hasOwn(CONTENT,c)?c:'mobility';
+const course=CONTENT[key],want=Number(p.get('page')),num=Object.hasOwn(course.pages,want)?want:Number(Object.keys(course.pages)[0]);
+const $=id=>document.getElementById(id),page=course.pages[num],src='slides/'+key+'-p'+num+'.svg';
+$('badge').textContent='PDF viewer page '+num;$('title').textContent=page[0];$('file').textContent='Source: '+course.name+' · PDF viewer page '+num;
+$('why').textContent='Connection to Case D: '+page[1];
+$('slideImage').src=src;$('slideImage').alt=course.name+', PDF page '+num+': '+page[0];$('openSlide').href=src;document.title='PDF page '+num+' · '+course.name;
+$('related').innerHTML=Object.keys(course.pages).map(n=>'<a href="slide-reference.html?course='+key+'&page='+n+'" '+(Number(n)===num?'aria-current="page"':'')+'>Page '+n+' · '+course.pages[n][0]+'</a>').join('');
+</script></body></html>
