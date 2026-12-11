@@ -15,6 +15,12 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function link(course,page,label){
  return '<a href="slide-reference.html?course='+encodeURIComponent(course)+'&page='+page+'" target="_blank" rel="noopener" aria-label="View '+esc(label)+' on PDF viewer page '+page+'">PDF p. '+page+' · '+esc(label)+' ↗</a>';
 }
+const MANUAL_PAGES={
+ oilConcept:[[2,'Oil inventory and recovery']],
+ mobilityConcept:[[3,'Mobility substitutions'],[4,'Six trials and local fractional flow']],
+ pressureConcept:[[3,'Pressure bounds'],[4,'Six pressure trials'],[5,'Sensitivity and rate ceiling']],
+ capillaryConcept:[[4,'Capillary pressure ratio']]
+};
 function createCards(){
  for(const [id,t] of Object.entries(pages)){
   const article=$(id);if(!article)continue;
@@ -24,28 +30,17 @@ function createCards(){
   '<div class="lecture-links">'+t.refs.map(([c,p,l])=>link(c,p,l)).join('')+'</div>'+
   '<p>Select a reference to see the original PDF filename and cited page. If you have permission to access the course PDF, choose your local copy to open that page. No slides are uploaded to the public website.</p>'+
   '<details class="calc-steps"><summary>Show calculation steps and numerical substitutions</summary><div class="calc-inner" id="calc-'+id+'">Loading current inputs…</div></details>'+
-  '<p class="ref-route"><strong>Manual proof:</strong> '+t.manual+' See the separate scanned PDF submitted with the project. The numerical examples above are calculated automatically, not a replacement for handwritten work.</p>';
+  '<p class="ref-route"><strong>Original handwritten evidence:</strong> '+t.manual+' Open the corresponding page below to view the actual handwritten work. These automatic numerical examples support checking; they do not replace the student work.</p>'+
+  '<div class="site-manual-action">'+(MANUAL_PAGES[id]||[]).map(([page,name])=>'<a href="manual-reference.html?page='+page+'" target="_blank" rel="noopener">PDF p. '+page+' · '+name+' ↗</a>').join('')+'</div>';
   const trace=article.querySelector('.trace-card');
   (trace||article.querySelector('h3')).after(div);
  }
  const evidence=$('evidence');
  if(evidence){
    const pane=document.createElement('div');pane.id='evidenceExtra';pane.className='rubric-evidence';
-   pane.innerHTML='<h4>View your handwritten evidence privately</h4><p>Your original handwritten Case D workbook is separate from the public website. Choose it below only if you want to check your own pages while working. The PDF remains on this device and is not uploaded.</p><div class="site-manual-action"><input type="file" id="privateManualFile" accept=".pdf,application/pdf" aria-label="Choose your handwritten PDF locally"><span id="privateManualStatus" class="hint">No file selected</span></div><div class="site-manual-action" id="manualPageLinks"></div><p class="hint">Calculated demonstration steps: oil inventory (PDF p. 2), mobility and pressure (pp. 3–5), own scenario (p. 6), comparisons (p. 7), tests (pp. 8–10).</p>';
+   pane.innerHTML='<h4>Original handwritten manual calculations</h4><p>Open a scanned page from the student\'s Case D workbook directly. The first page has been redacted to hide the personal name; the final blank page is omitted.</p><div class="site-manual-action">'+[[1,'Initial predictions'],[2,'Oil inventory'],[3,'Mobility and pressure'],[4,'Viscosity trial grid and fw'],[5,'Sensitivities'],[6,'Own scenario'],[7,'Six manual checks'],[8,'Verification tests'],[9,'Test screenshots 1'],[10,'Test screenshots 2']].map(([page,name])=>'<a href="manual-reference.html?page='+page+'" target="_blank" rel="noopener">PDF p. '+page+' · '+name+' ↗</a>').join('')+'</div><p class="hint">These links display the actual scanned calculations and screenshots. Independent manual evidence is still distinct from the editable calculator and its computed steps.</p>';
    const guide=$('manualGuide');
    if(guide)guide.after(pane);else evidence.insertBefore(pane,evidence.firstChild);
-   let url=null;
-   $('privateManualFile').addEventListener('change',e=>{
-    const file=e.target.files?.[0];if(!file)return;
-    if(!file.name.toLowerCase().endsWith('.pdf')){$('privateManualStatus').textContent='Choose a PDF.';return;}
-    if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(file);
-    $('privateManualStatus').textContent='Selected: '+file.name+' (local only).';
-    $('manualPageLinks').replaceChildren();
-    [[2,'Oil inventory'],[3,'Mobility & bounds'],[4,'Trials & local fw'],[5,'Sensitivities'],[6,'Your scenario'],[7,'Six comparisons'],[8,'Checks'],[9,'Screenshots']].forEach(([page,name])=>{
-      const a=document.createElement('a');a.textContent='PDF p. '+page+' · '+name+' ↗';a.href=url+'#page='+page;a.target='_blank';a.rel='noopener';$('manualPageLinks').append(a);
-    });
-   });
-   window.addEventListener('pagehide',()=>{if(url)URL.revokeObjectURL(url)});
  }
 }
 const step=x=>'<div class="math-step">'+x+'</div>';
@@ -129,7 +124,7 @@ function setup(){
  $('reset')?.addEventListener('click',renderAll);$('useBest')?.addEventListener('click',renderAll);
  const csv=$('evidence');
  if(csv){
-  const link=document.createElement('p');link.className='hint';link.innerHTML='For exact course citations, open a module from <a href="index.html">Overview &amp; map</a> and choose a lecture slide. For the student’s own handwritten work, use the private PDF page references—do not publish the scanned personal document.';
+  const link=document.createElement('p');link.className='hint';link.innerHTML='For exact course citations, open a module from <a href="index.html">Overview &amp; map</a> and choose a lecture slide. Use the public handwritten-page references to compare these results with the submitted work (personal name redacted).';
   csv.querySelector('.section-title')?.after(link);
  }
 }
