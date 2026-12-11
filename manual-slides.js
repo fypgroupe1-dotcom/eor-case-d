@@ -28,7 +28,7 @@ function createCards(){
   '<span class="badge-line">Slide evidence and independent working</span>'+
   '<h4>Exact course-slide references</h4>'+
   '<div class="lecture-links">'+t.refs.map(([c,p,l])=>link(c,p,l)).join('')+'</div>'+
-  '<p>Select a reference to see the original PDF filename and cited page. If you have permission to access the course PDF, choose your local copy to open that page. No slides are uploaded to the public website.</p>'+
+  '<p>Each reference opens the cited lecture slide directly in the public slide viewer. No file selection is needed.</p>'+
   '<details class="calc-steps"><summary>Show calculation steps and numerical substitutions</summary><div class="calc-inner" id="calc-'+id+'">Loading current inputs…</div></details>'+
   '<p class="ref-route"><strong>Original handwritten evidence:</strong> '+t.manual+' Open the corresponding page below to view the actual handwritten work. These automatic numerical examples support checking; they do not replace the student work.</p>'+
   '<div class="site-manual-action">'+(MANUAL_PAGES[id]||[]).map(([page,name])=>'<a href="manual-reference.html?page='+page+'" target="_blank" rel="noopener">PDF p. '+page+' · '+name+' ↗</a>').join('')+'</div>';
