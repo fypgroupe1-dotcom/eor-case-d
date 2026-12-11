@@ -155,11 +155,6 @@ document.addEventListener('DOMContentLoaded',wire);
   <p>Where is the remaining oil? Which injection viscosity satisfies <b>M ≤ 1</b> and <b>Δp ≤ 4 MPa</b>? Change the inputs to find out.</p>
  </div>
 </header>
-<div role="navigation" aria-label="Manual work materials" style="background:#eaf3fa;border-bottom:1px solid #cbdfea;padding:10px 16px;text-align:center;color:#173f62;font:600 13px/1.6 system-ui,Arial,sans-serif">
-  <span style="margin-right:8px">Manual project work:</span>
-  <a href="manual-guide.html" style="display:inline-block;margin:2px 5px;color:#155a91;text-decoration:underline">Step-by-step guide (19 pages)</a>
-  <a href="manual-workbook.html" style="display:inline-block;margin:2px 5px;color:#155a91;text-decoration:underline">Blank workbook (9 pages)</a>
-</div>
 
 <nav class="tabs" aria-label="Main navigation"><div class="shell tabrow">
  <button class="tab active" data-tab="screen" aria-current="page">1. Viscosity screening</button>
@@ -217,7 +212,7 @@ document.addEventListener('DOMContentLoaded',wire);
    <div class="connections">
     <div><b>A · Mobility ↔ pressure</b><p>Higher μ<sub>inj</sub> reduces M but increases Δp at fixed k and q. <button class="textbtn" data-go="screen">Test it →</button><small>Mobility Ratio, PDF pp. 6, 18–19.</small></p></div>
     <div><b>B · Mobility ↔ bypassed oil</b><p>A favourable M may improve contact with uncontacted oil, but changing viscosity alone does not recalculate E<sub>v</sub> or S<sub>or</sub>. <button class="textbtn" data-anchor="oilConcept">See inventory →</button><small>Macroscopic Displacement, PDF pp. 5–11; Mobility Ratio p. 16.</small></p></div>
-    <div><b>C · Capillary ↔ residual oil</b><p>Lower IFT decreases capillary pressure. This alone cannot quantify a new S<sub>or</sub> or incremental recovery. <button class="textbtn" data-anchor="capillaryConcept">See equation →</button><small>Miscible Displacement, PDF pp. 3–6.</small></p></div>
+    <div><b>C · Capillary ↔ residual oil</b><p>Lower IFT decreases capillary pressure. This alone cannot quantify a new S<sub>or</sub> or incremental recovery. <button class="textbtn" data-anchor="capillaryConcept">See equation →</button><small>Miscible Displacement, PDF p. 4 (related page 3).</small></p></div>
    </div>
    <article class="concept" id="oilConcept"><h3>01 · Oil inventory and recovery</h3>
     <p>Initial oil is divided into three categories: <b>produced oil</b>, <b>residual oil inside contacted pores</b>, and <b>oil bypassed in uncontacted pores</b>.</p>
@@ -226,14 +221,14 @@ document.addEventListener('DOMContentLoaded',wire);
     <div class="stat-grid three"><div class="stat"><span class="stat-label">Produced oil (reservoir m³)</span><strong id="outProd">—</strong></div><div class="stat"><span class="stat-label">Residual oil (reservoir m³)</span><strong id="outResidual">—</strong></div><div class="stat"><span class="stat-label">Bypassed oil (reservoir m³)</span><strong id="outBypass">—</strong></div></div>
     <div class="table-scroll"><table class="simpletable"><tbody><tr><th>Initial oil</th><td id="outInitial">—</td><th>Produced stock-tank m³</th><td id="outStock">—</td></tr><tr><th>Displacement efficiency E<sub>D</sub></th><td id="outEd">—</td><th>Overall recovery E = E<sub>v</sub>E<sub>D</sub></th><td id="outRecovery">—</td></tr><tr><th>Contacted fraction E<sub>v</sub></th><td id="outEv">—</td><th>Oil-balance closure error</th><td id="outClosure">—</td></tr></tbody></table></div>
     <p class="callout">A change in injected viscosity is <b>not</b> a calculated change in the current oil inventory. Improved future contact is an engineering possibility, not a recovery prediction from these inputs.</p>
-    <p class="reference">Course: <a href="references.html#macroscopic-displacement-efficiency-v5" target="_blank" rel="noopener">Macroscopic Displacement, PDF pp. 5–11</a>. Manual reference: <a href="references.html#case-d-calculation-reference" target="_blank" rel="noopener">Case D calculation guide</a>.</p>
+    <p class="reference">Course: <a href="slide-reference.html?course=macro&page=5" target="_blank" rel="noopener">Macroscopic Displacement, PDF pp. 5–11</a>. Manual verification: submitted handwritten PDF, page 2.</p>
    </article>
    <article class="concept" id="mobilityConcept"><h3>02 · Endpoint mobility versus local fractional flow</h3>
     <p><b>Endpoint M</b> compares injected fluid <em>behind</em> the front with oil <em>ahead</em> of it. They use different saturation states. <b>Local f<sub>w</sub></b> uses water and oil mobilities at the <em>same</em> water saturation S<sub>w</sub> = 0.50.</p>
     <div class="formula">M = (k<sub>rw,end</sub>/μ<sub>inj</sub>) / (k<sub>ro,end</sub>/μ<sub>o</sub>)</div>
     <div class="formula">f<sub>w</sub> = (k<sub>rw,*</sub>/μ<sub>inj</sub>) / [(k<sub>rw,*</sub>/μ<sub>inj</sub>) + (k<sub>ro,*</sub>/μ<sub>o</sub>)]</div>
     <div class="value-line"><span>Selected M <b id="conceptM">—</b></span><span>Local water f<sub>w</sub> at 1 cP <b id="conceptFwWater">—</b></span><span>Local f<sub>w</sub> at selected μ<sub>inj</sub> <b id="conceptFw">—</b></span></div>
-    <p class="reference">Course: <a href="references.html#mobility-ratio-v03" target="_blank" rel="noopener">Mobility Ratio, PDF pp. 6–10</a>; <a href="references.html#displacement-in-linear-systems-v8" target="_blank" rel="noopener">Linear Displacement, PDF p. 16</a>. Assumptions: same local pressure gradient; neglect gravity and capillary gradients for f<sub>w</sub>.</p>
+    <p class="reference">Course: <a href="slide-reference.html?course=mobility&page=6" target="_blank" rel="noopener">Mobility Ratio, PDF pp. 6–10</a>; <a href="slide-reference.html?course=linear&page=16" target="_blank" rel="noopener">Linear Displacement, PDF p. 16</a>. Assumptions: same local pressure gradient; neglect gravity and capillary gradients for f<sub>w</sub>.</p>
    </article>
    <article class="concept" id="pressureConcept"><h3>03 · Pressure and continuous feasible viscosity</h3>
     <p>This equation models an <b>already aqueous-filled injection segment</b>. It does not calculate full-reservoir, well bottom-hole or fracture pressure.</p>
@@ -241,14 +236,14 @@ document.addEventListener('DOMContentLoaded',wire);
     <div class="formula">μ<sub>min</sub> = μ<sub>o</sub> (0.30/0.80) &nbsp;·&nbsp; μ<sub>max</sub> = 8 cP × (k/100 mD) × (100 m³/day / q)</div>
     <div class="value-line"><span>μ<sub>min</sub>: <b id="conceptMin">—</b></span><span>μ<sub>max</sub>: <b id="conceptMax">—</b></span><span>q<sub>max</sub> at μ<sub>min</sub>: <b id="conceptQmax">—</b></span></div>
     <p>At q = q<sub>max</sub> and μ<sub>inj</sub> = μ<sub>min</sub>, M = 1 and Δp = 4 MPa: <b>pressure margin is zero</b>.</p>
-    <p class="reference">Course: <a href="references.html#mobility-ratio-v03" target="_blank" rel="noopener">Mobility Ratio, PDF p. 19</a>; <a href="references.html#project-brief" target="_blank" rel="noopener">Project brief, PDF p. 4</a> for calibrated segment scaling.</p>
+    <p class="reference">Course: <a href="slide-reference.html?course=mobility&page=6" target="_blank" rel="noopener">Mobility Ratio, PDF p. 19</a>; <a href="references.html#project-brief" target="_blank" rel="noopener">Project brief, PDF p. 4</a> for calibrated segment scaling.</p>
    </article>
    <article class="concept" id="capillaryConcept"><h3>04 · Capillary trapping and IFT</h3>
     <p>A meniscus in a narrow rock throat can hold oil trapped. At constant throat radius r and contact angle θ, changing interfacial tension changes the capillary pressure scale.</p>
     <div class="formula">p<sub>c</sub> = 2σ cos θ / r &nbsp; ⇒ &nbsp; p<sub>c,new</sub> / p<sub>c,initial</sub> = f<sub>σ</sub></div>
     <p id="conceptCapillary">For your current multiplier, the capillary-pressure ratio is —.</p>
     <p class="callout">A lower capillary barrier may help mobilize oil <b>where contact occurs</b>. This module cannot predict S<sub>or</sub>, E<sub>v</sub> or incremental recovery.</p>
-    <p class="reference">Course: <a href="references.html#miscible-displacement-v4" target="_blank" rel="noopener">Miscible Displacement, PDF pp. 3–6</a>.</p>
+    <p class="reference">Course: <a href="slide-reference.html?course=miscible&page=4" target="_blank" rel="noopener">Miscible Displacement, PDF pp. 3–6</a>.</p>
    </article>
  </section>
  <section class="panel" id="studies" hidden>
@@ -281,13 +276,13 @@ document.addEventListener('DOMContentLoaded',wire);
    <h3>Correct these three false engineering claims</h3><ol class="claims"><li><b>“M = 0.8 means f<sub>w</sub> = 0.8 and recovery = 80%.”</b> Wrong: M compares two front states; local f<sub>w</sub> uses one saturation; recovery is E<sub>v</sub>E<sub>D</sub>. Test Case D: M = 0.8125, f<sub>w</sub> ≈ 0.41935, E ≈ 39.86%.</li><li><b>“Doubling injectant viscosity halves pressure drop.”</b> Wrong under this fixed-rate segment model: Δp is directly proportional to μ<sub>inj</sub>, so it doubles. Compare 2 cP and 4 cP.</li><li><b>“Polymer automatically reduces S<sub>or</sub> by 30%, adding 30 percentage points of recovery.”</b> Wrong: the assigned screening keeps S<sub>or</sub> and E<sub>v</sub> fixed. Incremental recovery needs new lab and field evidence.</li></ol>
    <h3>Sources: four course references and application</h3>
    <ol class="references">
-    <li><a target="_blank" rel="noopener" href="references.html#macroscopic-displacement-efficiency-v5">Macroscopic Displacement Efficiency, PDF pp. 5–11</a> — use E<sub>v</sub>, E<sub>D</sub> and inventory balance to separate contacted residual and bypassed oil.</li>
-    <li><a target="_blank" rel="noopener" href="references.html#displacement-in-linear-systems-v8">Displacement in Linear Systems, PDF p. 16</a> — use same-state phase mobilities to calculate local fractional flow.</li>
-    <li><a target="_blank" rel="noopener" href="references.html#mobility-ratio-v03">Mobility Ratio, PDF pp. 6, 8, 10, 19</a> — compare front-endpoint mobilities and relate viscosity control to pressure cost.</li>
-    <li><a target="_blank" rel="noopener" href="references.html#miscible-displacement-v4">Miscible Displacement, PDF pp. 3–6</a> — apply p<sub>c</sub> = 2σcosθ/r; do not use the ratio to invent a recovery increment.</li>
+    <li><a target="_blank" rel="noopener" href="slide-reference.html?course=macro&page=5">Macroscopic Displacement Efficiency, PDF p. 5 (related pages 6, 10)</a> — use E<sub>v</sub>, E<sub>D</sub> and inventory balance to separate contacted residual and bypassed oil.</li>
+    <li><a target="_blank" rel="noopener" href="slide-reference.html?course=linear&page=16">Displacement in Linear Systems, PDF p. 16</a> — use same-state phase mobilities to calculate local fractional flow.</li>
+    <li><a target="_blank" rel="noopener" href="slide-reference.html?course=mobility&page=6">Mobility Ratio, PDF p. 6 (related pages 8, 19)</a> — compare front-endpoint mobilities and relate viscosity control to pressure cost.</li>
+    <li><a target="_blank" rel="noopener" href="slide-reference.html?course=miscible&page=4">Miscible Displacement, PDF pp. 3–6</a> — apply p<sub>c</sub> = 2σcosθ/r; do not use the ratio to invent a recovery increment.</li>
    </ol>
-   <h3>Printable project resources</h3>
-   <div class="resource-grid"><a href="references.html#case-d-calculation-reference" target="_blank" rel="noopener">Case D verified calculation guide</a><a href="references.html#manual-worksheet-blank" target="_blank" rel="noopener">Blank manual-work pages</a><a href="references.html#learning-record-worksheet" target="_blank" rel="noopener">Learning-record worksheet</a><a href="references.html#project-brief" target="_blank" rel="noopener">Project instructions</a><a href="references.html#grading-rubric" target="_blank" rel="noopener">Grading rubric</a><a href="references.html#case-d-summary-example-not-for-direct-submission" target="_blank" rel="noopener">Summary example (not for direct submission)</a><a href="resources/Case_D_Saved_Scenarios_Reference.csv" download>Saved Case D reference scenarios</a></div>
+   <h3>Course references and project outputs</h3>
+   <div class="resource-grid"><a href="references.html#quick-slide-links" target="_blank" rel="noopener">View lecture slides</a><a href="resources/Case_D_Saved_Scenarios_Reference.csv" download>Download saved Case D scenarios</a></div>
    <h3>What the result can and cannot claim</h3><p>The website is a <b>viscosity and segment-pressure screening tool</b>, not a reservoir simulator. It does not predict new contact E<sub>v</sub>, residual saturation S<sub>or</sub>, production history, polymer rheology, fracture pressure, or incremental recovery. Before a field decision, collect measured polymer viscosity/rheology, relative permeability, injectivity and pressure limits, and reservoir contact/heterogeneity evidence.</p>
    <h3>How to use</h3><ol class="references"><li>Enter or keep Case D inputs on the first tab.</li><li>Read the recommended trial value, M, Δp, pressure margin and graphs.</li><li>Explore the four topics and their linked course references.</li><li>Run every scenario independently from baseline; export graphs and scenario CSV.</li><li>Make your manual calculations, run checks, compare six values, and write your own learning record and ≤1-page summary.</li></ol>
    <div class="callout">AI assistance is permitted for web design and code. This project still requires your own handwritten work, genuine predictions, tool use and verification. No auto-filled text is presented as your personal learning evidence.</div>
